@@ -5,3 +5,7 @@
 
 .language-toggle{background:transparent;border:1px solid #cbd4df;color:var(--navy);padding:9px 12px;font:600 11px 'DM Sans',sans-serif;cursor:pointer}.language-toggle:hover{background:var(--cream)}
 @media(max-width:800px){.language-toggle{align-self:flex-start}}
+.service-card:last-child h3,
+.service-card:last-child p {
+    color: #000000 !important;
+}
