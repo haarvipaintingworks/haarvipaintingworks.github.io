@@ -10,10 +10,57 @@
 
   <style>
     .services-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       background: #142f55;
       color: white;
       padding: 90px 12%;
       text-align: center;
+    }
+
+    /* AUTOMATIC SLIDESHOW BACKGROUND */
+    .services-hero-slideshow {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .services-hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    /* Image 1 - Premium Home Interior Painting */
+    .services-hero-slide.slide-one {
+      background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85');
+    }
+
+    /* Image 2 - Professional Wall Painting & Finishing */
+    .services-hero-slide.slide-two {
+      background-image: url('https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=2000&q=85');
+    }
+
+    .services-hero-slide.active {
+      opacity: 1;
+    }
+
+    /* DARK BLUE OVERLAY */
+    .services-hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(5, 27, 60, 0.80);
+    }
+
+    /* KEEP ALL HERO TEXT ABOVE BACKGROUND */
+    .services-hero > :not(.services-hero-slideshow):not(.services-hero-overlay) {
+      position: relative;
+      z-index: 1;
     }
 
     .services-hero p {
@@ -81,6 +128,18 @@
       .services-hero { padding: 65px 8%; }
       .services-contact { padding: 60px 8%; }
     }
+
+    @media(max-width:480px) {
+      .services-hero {
+        padding: 65px 8%;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .services-hero-slide {
+        transition: none;
+      }
+    }
   </style>
 </head>
 
@@ -113,14 +172,26 @@
 
 <main>
 
+  <!-- OUR PAINTING SERVICES WITH AUTOMATIC SLIDESHOW -->
   <section class="services-hero">
+
+    <div class="services-hero-slideshow">
+      <div class="services-hero-slide slide-one active"></div>
+      <div class="services-hero-slide slide-two"></div>
+    </div>
+
+    <div class="services-hero-overlay"></div>
+
     <p>WHAT WE OFFER</p>
+
     <h1>Our Painting <em>Services</em></h1>
+
     <div class="hero-text">
       Professional painting and finishing solutions
       to make your home and workplace beautiful.
       Quality work, thoughtful colours and neat finishing.
     </div>
+
   </section>
 
   <section class="services section">
@@ -275,6 +346,35 @@
    z-index:99999;">
   ☎
 </a>
+
+<!-- AUTOMATIC SLIDESHOW SCRIPT -->
+<script>
+(function () {
+
+  const section = document.querySelector('.services-hero');
+
+  if (!section) return;
+
+  const slides = section.querySelectorAll(
+    '.services-hero-slide'
+  );
+
+  if (slides.length < 2) return;
+
+  let currentSlide = 0;
+
+  setInterval(function () {
+
+    slides[currentSlide].classList.remove('active');
+
+    currentSlide = (currentSlide + 1) % slides.length;
+
+    slides[currentSlide].classList.add('active');
+
+  }, 5000);
+
+})();
+</script>
 
 </body>
 </html>
