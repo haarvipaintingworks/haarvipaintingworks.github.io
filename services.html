@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore professional interior, exterior, texture painting, waterproofing, wood polish and commercial painting services by HAARVI PAINTING WORKS.">
+  <title>Our Services | HAARVI PAINTING WORKS</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .services-hero {
+      background: #142f55;
+      color: white;
+      padding: 90px 12%;
+      text-align: center;
+    }
+    .services-hero p {
+      color: #c4d2e4;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+    .services-hero h1 {
+      font: 500 clamp(38px, 5vw, 65px)/1.15
+        'Playfair Display', serif;
+      margin: 22px 0;
+    }
+    .services-hero h1 em { color: #c4d2e4; }
+    .services-hero .hero-text {
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.9;
+    }
+    .service-card {
+      background: #fff;
+      transition: .25s;
+    }
+    .service-card:hover {
+      background: #f6f4ef;
+      transform: translateY(-4px);
+    }
+    .service-card .service-icon {
+      font-size: 30px;
+    }
+    .services-contact {
+      background: #142f55;
+      color: white;
+      padding: 75px 12%;
+      text-align: center;
+    }
+    .services-contact h2 {
+      font: 500 clamp(32px, 4vw, 48px)
+        'Playfair Display', serif;
+    }
+    .services-contact p {
+      color: #d7dfeb;
+      line-height: 1.8;
+    }
+    @media(max-width:800px) {
+      .services-hero { padding: 65px 8%; }
+      .services-contact { padding: 60px 8%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="./index.html">
+    <img src="./haarvi-mark%20(1).webp"
+         alt="HAARVI PAINTING WORKS Logo">
+    <span>HAARVI
+      <small>PAINTING WORKS</small>
+    </span>
+  </a>
+
+  <button class="menu-toggle"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          onclick="document.querySelector('.nav-links').classList.toggle('open'); this.setAttribute('aria-expanded', document.querySelector('.nav-links').classList.contains('open'))">
+    ☰
+  </button>
+
+  <nav class="nav-links">
+    <a href="./index.html">Home</a>
+    <a href="./index.html#about">About</a>
+    <a href="./services.html">Services</a>
+    <a href="./index.html#projects">Projects</a>
+    <a href="./index.html#contact" class="nav-cta">Get a Quote</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="services-hero">
+    <p>WHAT WE OFFER</p>
+    <h1>Our Painting <em>Services</em></h1>
+    <div class="hero-text">
+      Professional painting and finishing solutions
+      to make your home and workplace beautiful.
+      Quality work, thoughtful colours and neat finishing.
+    </div>
+  </section>
+
+  <section class="services section">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">HAARVI PAINTING WORKS</div>
+        <h2>Our Expert <em>Services</em></h2>
+      </div>
+      <p>Choose the right painting solution for your space.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <article class="service-card">
+        <div class="service-number">01</div>
+        <div class="service-icon">⌂</div>
+        <h3>Interior Painting</h3>
+        <p>Give your rooms a fresh and beautiful look with
+        professional interior painting and elegant colours.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-number">02</div>
+        <div class="service-icon">▤</div>
+        <h3>Exterior Painting</h3>
+        <p>Enhance your building's exterior with attractive
+        colours and a neat, professional finish.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-number">03</div>
+        <div class="service-icon">✳</div>
+        <h3>Texture Painting</h3>
+        <p>Add a unique style to your walls with decorative
+        textures and beautiful wall finishes.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-number">04</div>
+        <div class="service-icon">◈</div>
+        <h3>Waterproofing</h3>
+        <p>Protect your property with suitable waterproofing
+        solutions for damp-prone surfaces.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-number">05</div>
+        <div class="service-icon">⌁</div>
+        <h3>Wood Polish</h3>
+        <p>Enhance the natural beauty of wooden doors,
+        furniture and surfaces with professional polishing.</p>
+      </article>
+
+      <article class="service-card service-highlight">
+        <div class="service-number">06</div>
+        <div class="service-icon">✦</div>
+        <h3>Commercial Painting</h3>
+        <p>Professional painting solutions for offices,
+        shops, commercial buildings and workplaces.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="services-contact">
+    <div class="section-kicker">LET'S START YOUR PROJECT</div>
+    <h2>Ready to Transform Your Space?</h2>
+    <p>Contact HAARVI PAINTING WORKS for your painting
+    requirements and project enquiry.</p>
+    <a class="button button-light"
+       href="https://wa.me/918511225478"
+       target="_blank"
+       rel="noopener">
+      WhatsApp Us ↗
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <a class="footer-brand" href="./index.html">
+    <img src="./haarvi-mark%20(1).webp"
+         alt="HAARVI Logo">
+    <span>HAARVI
+      <small>PAINTING WORKS</small>
+    </span>
+  </a>
+  <p>Bringing fresh colour to the places you call home.</p>
+  <span class="copyright">
+    © 2026 HAARVI PAINTING WORKS. All rights reserved.
+  </span>
+</footer>
+
+<a class="whatsapp-float"
+   href="https://wa.me/918511225478"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat on WhatsApp">
+  WhatsApp
+</a>
+
+</body>
+</html>
