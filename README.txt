@@ -1,7 +1,7 @@
 HAARVI PAINTING WORKS – WEBSITE
 
 YOUR BUSINESS DETAILS ALREADY ADDED
-- WhatsApp / Phone: +91 85112 25478
+- WhatsApp / Phone: +91 9725343205
 - Service location: Ahmedabad, Gujarat
 - Languages: English + Gujarati (use the language button in the navigation)
 
