@@ -4,8 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore professional interior, exterior, texture painting, waterproofing, wood polish and commercial painting services by HAARVI PAINTING WORKS.">
-  <title>Our Services | HAARVI PAINTING WORK</title>
+
+  <meta name="description" content="HAARVI PAINTING WORKS offers professional interior painting, exterior painting, texture painting, waterproofing, wall putty and commercial painting services in Ahmedabad.">
+
+  <meta name="keywords" content="Painting Services Ahmedabad, Interior Painting, Exterior Painting, Texture Painting, Waterproofing, Wall Putty, Commercial Painting">
+
+  <title>Professional Painting Services in Ahmedabad | HAARVI PAINTING WORKS</title>
+
   <link rel="stylesheet" href="./style.css">
 
   <style>
@@ -19,7 +24,6 @@
       text-align: center;
     }
 
-    /* AUTOMATIC SLIDESHOW BACKGROUND */
     .services-hero-slideshow {
       position: absolute;
       inset: 0;
@@ -35,21 +39,16 @@
       transition: opacity 1.5s ease-in-out;
     }
 
-    /* Image 1 - Premium Home Interior Painting */
     .services-hero-slide.slide-one {
       background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85');
     }
 
-    /* Image 2 - Professional Wall Painting & Finishing */
     .services-hero-slide.slide-two {
       background-image: url('https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=2000&q=85');
     }
 
-    .services-hero-slide.active {
-      opacity: 1;
-    }
+    .services-hero-slide.active { opacity: 1; }
 
-    /* DARK BLUE OVERLAY */
     .services-hero-overlay {
       position: absolute;
       inset: 0;
@@ -57,7 +56,6 @@
       background: rgba(5, 27, 60, 0.80);
     }
 
-    /* KEEP ALL HERO TEXT ABOVE BACKGROUND */
     .services-hero > :not(.services-hero-slideshow):not(.services-hero-overlay) {
       position: relative;
       z-index: 1;
@@ -70,15 +68,14 @@
     }
 
     .services-hero h1 {
-      font: 500 clamp(38px, 5vw, 65px)/1.15
-        'Playfair Display', serif;
+      font: 500 clamp(38px, 5vw, 65px)/1.15 'Playfair Display', serif;
       margin: 22px 0;
     }
 
     .services-hero h1 em { color: #c4d2e4; }
 
     .services-hero .hero-text {
-      max-width: 600px;
+      max-width: 650px;
       margin: auto;
       line-height: 1.9;
     }
@@ -86,6 +83,8 @@
     .service-card {
       background: #fff;
       transition: .25s;
+      padding: 22px;
+      border-radius: 12px;
     }
 
     .service-card:hover {
@@ -93,11 +92,8 @@
       transform: translateY(-4px);
     }
 
-    .service-card .service-icon {
-      font-size: 30px;
-    }
+    .service-card .service-icon { font-size: 30px; }
 
-    /* Service Photos */
     .service-photo {
       width: 100%;
       height: 190px;
@@ -105,6 +101,130 @@
       display: block;
       border-radius: 10px;
       margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      color: #142f55;
+      margin: 12px 0;
+    }
+
+    .service-card p {
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .service-details {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .service-details h4 {
+      color: #142f55;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+
+    .service-details ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .service-details li {
+      margin-bottom: 9px;
+      line-height: 1.6;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .service-enquiry {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 11px 18px;
+      background: #142f55;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .service-enquiry:hover {
+      background: #254d7c;
+    }
+
+    .extra-section {
+      padding: 65px 12%;
+      background: #f6f7f9;
+    }
+
+    .extra-section h2 {
+      color: #142f55;
+      font: 500 clamp(28px, 4vw, 42px) 'Playfair Display', serif;
+      margin-bottom: 20px;
+    }
+
+    .extra-section p {
+      color: #555;
+      line-height: 1.9;
+    }
+
+    .benefit-grid,
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .benefit-item,
+    .process-item {
+      background: white;
+      padding: 22px;
+      border-radius: 10px;
+      border: 1px solid #e7eaf0;
+    }
+
+    .benefit-item h3,
+    .process-item h3 {
+      color: #142f55;
+      font-size: 18px;
+      margin: 0 0 10px;
+    }
+
+    .benefit-item p,
+    .process-item p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .faq-section {
+      padding: 65px 12%;
+      background: #fff;
+    }
+
+    .faq-section h2 {
+      color: #142f55;
+      font: 500 clamp(28px, 4vw, 42px) 'Playfair Display', serif;
+      margin-bottom: 25px;
+    }
+
+    .faq-section details {
+      border-bottom: 1px solid #ddd;
+      padding: 18px 0;
+    }
+
+    .faq-section summary {
+      color: #142f55;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.6;
+    }
+
+    .faq-section details p {
+      color: #555;
+      line-height: 1.8;
+      margin: 12px 0 0;
     }
 
     .services-contact {
@@ -115,8 +235,7 @@
     }
 
     .services-contact h2 {
-      font: 500 clamp(32px, 4vw, 48px)
-        'Playfair Display', serif;
+      font: 500 clamp(32px, 4vw, 48px) 'Playfair Display', serif;
     }
 
     .services-contact p {
@@ -127,18 +246,20 @@
     @media(max-width:800px) {
       .services-hero { padding: 65px 8%; }
       .services-contact { padding: 60px 8%; }
+      .extra-section, .faq-section { padding: 50px 8%; }
     }
 
-    @media(max-width:480px) {
-      .services-hero {
-        padding: 65px 8%;
+    @media(max-width:600px) {
+      .benefit-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
       }
+
+      .service-photo { height: 180px; }
     }
 
     @media(prefers-reduced-motion:reduce) {
-      .services-hero-slide {
-        transition: none;
-      }
+      .services-hero-slide { transition: none; }
     }
   </style>
 </head>
@@ -147,11 +268,8 @@
 
 <header class="site-header">
   <a class="brand" href="./index.html">
-    <img src="./haarvi-mark%20(1).webp"
-         alt="HAARVI Logo">
-    <span>HAARVI
-      <small>PAINTING WORKS</small>
-    </span>
+    <img src="./haarvi-mark%20(1).webp" alt="HAARVI Logo">
+    <span>HAARVI<small>PAINTING WORKS</small></span>
   </a>
 
   <button class="menu-toggle"
@@ -172,9 +290,8 @@
 
 <main>
 
-  <!-- OUR PAINTING SERVICES WITH AUTOMATIC SLIDESHOW -->
+  <!-- HERO -->
   <section class="services-hero">
-
     <div class="services-hero-slideshow">
       <div class="services-hero-slide slide-one active"></div>
       <div class="services-hero-slide slide-two"></div>
@@ -183,17 +300,17 @@
     <div class="services-hero-overlay"></div>
 
     <p>WHAT WE OFFER</p>
-
     <h1>Our Painting <em>Services</em></h1>
 
     <div class="hero-text">
-      Professional painting and finishing solutions
-      to make your home and workplace beautiful.
-      Quality work, thoughtful colours and neat finishing.
+      HAARVI PAINTING WORKS provides professional painting,
+      wall finishing and waterproofing services in Ahmedabad.
+      We work on homes, offices and commercial spaces with
+      attention to surface preparation, colour selection and neat finishing.
     </div>
-
   </section>
 
+  <!-- SIX SERVICES -->
   <section class="services section">
     <div class="section-heading">
       <div>
@@ -205,98 +322,309 @@
 
     <div class="service-grid">
 
-      <!-- 01 Interior Painting -->
+      <!-- 01 INTERIOR -->
       <article class="service-card">
-        <img class="service-photo"
-             src="./interior-painting.webp"
-             alt="Interior Painting"
-             loading="lazy">
+        <img class="service-photo" src="./interior-painting.webp"
+             alt="Professional interior house painting" loading="lazy">
 
         <div class="service-number">01</div>
         <div class="service-icon">⌂</div>
         <h3>Interior Painting</h3>
-        <p>Give your rooms a fresh and beautiful look with
-        professional interior painting and elegant colours.</p>
+
+        <p>
+          Refresh your home interiors with beautiful colours and
+          professional wall painting. We provide painting solutions
+          for bedrooms, living rooms, kitchens and other indoor spaces.
+          Our work focuses on proper preparation and neat finishing.
+        </p>
+
+        <div class="service-details">
+          <h4>Our Interior Painting Services Include:</h4>
+          <ul>
+            <li>Bedroom and living room painting</li>
+            <li>Kitchen and ceiling painting</li>
+            <li>Premium emulsion and distemper painting</li>
+            <li>Wall colour selection and combinations</li>
+            <li>Repainting and old wall renovation</li>
+          </ul>
+        </div>
+
+        <a class="service-enquiry" href="https://wa.me/918511225478?text=I%20am%20interested%20in%20Interior%20Painting."
+           target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
       </article>
 
-      <!-- 02 Exterior Painting -->
+      <!-- 02 EXTERIOR -->
       <article class="service-card">
-        <img class="service-photo"
-             src="./exterior-painting.webp"
-             alt="Exterior Painting"
-             loading="lazy">
+        <img class="service-photo" src="./exterior-painting.webp"
+             alt="Exterior house painting service" loading="lazy">
 
         <div class="service-number">02</div>
         <div class="service-icon">▤</div>
         <h3>Exterior Painting</h3>
-        <p>Enhance your building's exterior with attractive
-        colours and a neat, professional finish.</p>
+
+        <p>
+          Improve the appearance of your property's outer walls
+          with suitable exterior paints. We provide painting for
+          houses and buildings, with attention to wall condition,
+          surface preparation and a clean final finish.
+        </p>
+
+        <div class="service-details">
+          <h4>Our Exterior Painting Services Include:</h4>
+          <ul>
+            <li>House exterior wall painting</li>
+            <li>Building and bungalow painting</li>
+            <li>Weather-resistant paint application</li>
+            <li>Exterior wall repainting</li>
+            <li>Colour combinations for building exteriors</li>
+          </ul>
+        </div>
+
+        <a class="service-enquiry" href="https://wa.me/918511225478?text=I%20am%20interested%20in%20Exterior%20Painting."
+           target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
       </article>
 
-      <!-- 03 Texture Painting -->
+      <!-- 03 TEXTURE -->
       <article class="service-card">
-        <img class="service-photo"
-             src="./texture-painting.webp"
-             alt="Texture Painting"
-             loading="lazy">
+        <img class="service-photo" src="./texture-painting.webp"
+             alt="Decorative wall texture painting" loading="lazy">
 
         <div class="service-number">03</div>
         <div class="service-icon">✳</div>
         <h3>Texture Painting</h3>
-        <p>Add a unique style to your walls with decorative
-        textures and beautiful wall finishes.</p>
+
+        <p>
+          Give your walls a distinctive appearance with decorative
+          texture painting. Choose from different patterns and
+          finishes to create attractive feature walls in your
+          bedroom, living room or other spaces.
+        </p>
+
+        <div class="service-details">
+          <h4>Our Texture Painting Services Include:</h4>
+          <ul>
+            <li>Decorative wall texture designs</li>
+            <li>Modern designer wall finishes</li>
+            <li>Bedroom and living room feature walls</li>
+            <li>Custom wall patterns and effects</li>
+            <li>Accent wall painting</li>
+          </ul>
+        </div>
+
+        <a class="service-enquiry" href="https://wa.me/918511225478?text=I%20am%20interested%20in%20Texture%20Painting."
+           target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
       </article>
 
-      <!-- 04 Waterproofing -->
+      <!-- 04 WATERPROOFING -->
       <article class="service-card">
-        <img class="service-photo"
-             src="./waterproofing.webp"
-             alt="Waterproofing"
-             loading="lazy">
+        <img class="service-photo" src="./waterproofing.webp"
+             alt="Terrace and wall waterproofing" loading="lazy">
 
         <div class="service-number">04</div>
         <div class="service-icon">◈</div>
         <h3>Waterproofing</h3>
-        <p>Protect your property with suitable waterproofing
-        solutions for damp-prone surfaces.</p>
+
+        <p>
+          Protect your property from common water seepage and
+          dampness problems with suitable waterproofing solutions.
+          We assess affected surfaces and recommend appropriate
+          treatment based on the condition of the area.
+        </p>
+
+        <div class="service-details">
+          <h4>Our Waterproofing Services Include:</h4>
+          <ul>
+            <li>Terrace and roof waterproofing</li>
+            <li>Bathroom waterproofing</li>
+            <li>Wall dampness treatment</li>
+            <li>Crack filling and surface repair</li>
+            <li>Leakage treatment solutions</li>
+          </ul>
+        </div>
+
+        <a class="service-enquiry" href="https://wa.me/918511225478?text=I%20am%20interested%20in%20Waterproofing."
+           target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
       </article>
 
-      <!-- 05 Wall Putty & Finishing -->
+      <!-- 05 WALL PUTTY -->
       <article class="service-card">
-        <img class="service-photo"
-             src="./wall-putty.webp"
-             alt="Wall Putty & Finishing"
-             loading="lazy">
+        <img class="service-photo" src="./wall-putty.webp"
+             alt="Wall putty and surface finishing" loading="lazy">
 
         <div class="service-number">05</div>
         <div class="service-icon">✧</div>
         <h3>Wall Putty & Finishing</h3>
-        <p>Get smooth and even wall surfaces with professional
-        wall putty application and quality finishing.</p>
+
+        <p>
+          A well-prepared wall is important for a good paint finish.
+          Our wall putty and finishing work helps prepare surfaces
+          for painting by addressing minor uneven areas and
+          creating a smoother base.
+        </p>
+
+        <div class="service-details">
+          <h4>Our Wall Putty Services Include:</h4>
+          <ul>
+            <li>Wall surface preparation</li>
+            <li>Wall putty application</li>
+            <li>Minor crack filling and repairs</li>
+            <li>Surface sanding and smoothing</li>
+            <li>Primer application before painting</li>
+          </ul>
+        </div>
+
+        <a class="service-enquiry" href="https://wa.me/918511225478?text=I%20am%20interested%20in%20Wall%20Putty%20and%20Finishing."
+           target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
       </article>
 
-      <!-- 06 Commercial Painting -->
+      <!-- 06 COMMERCIAL -->
       <article class="service-card service-highlight">
-        <img class="service-photo"
-             src="./commercial-painting.webp"
-             alt="Commercial Painting"
-             loading="lazy">
+        <img class="service-photo" src="./commercial-painting.webp"
+             alt="Commercial office and shop painting" loading="lazy">
 
         <div class="service-number">06</div>
         <div class="service-icon">✦</div>
         <h3>Commercial Painting</h3>
-        <p>Professional painting solutions for offices,
-        shops, commercial buildings and workplaces.</p>
+
+        <p>
+          Give your workplace a fresh and professional appearance
+          with commercial painting services. We provide painting
+          solutions for offices, shops, showrooms and other
+          commercial properties.
+        </p>
+
+        <div class="service-details">
+          <h4>Our Commercial Painting Services Include:</h4>
+          <ul>
+            <li>Office interior and exterior painting</li>
+            <li>Shop and showroom painting</li>
+            <li>Commercial building painting</li>
+            <li>New construction painting</li>
+            <li>Maintenance and repainting work</li>
+          </ul>
+        </div>
+
+        <a class="service-enquiry" href="https://wa.me/918511225478?text=I%20am%20interested%20in%20Commercial%20Painting."
+           target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
       </article>
 
     </div>
   </section>
 
+  <!-- WHY CHOOSE US -->
+  <section class="extra-section">
+    <div class="section-kicker">WHY CHOOSE US</div>
+    <h2>Why Choose HAARVI PAINTING WORKS?</h2>
+
+    <p>
+      We understand that painting is an important part of your
+      home or workplace. Our focus is on understanding your
+      requirements, preparing surfaces properly and completing
+      painting work with care and attention to detail.
+    </p>
+
+    <div class="benefit-grid">
+      <div class="benefit-item">
+        <h3>Quality Materials</h3>
+        <p>We use suitable painting materials based on the surface and project requirements.</p>
+      </div>
+
+      <div class="benefit-item">
+        <h3>Neat Finishing</h3>
+        <p>We focus on clean application and proper surface preparation for a tidy finish.</p>
+      </div>
+
+      <div class="benefit-item">
+        <h3>Colour Guidance</h3>
+        <p>Get help selecting colours and combinations that suit your space.</p>
+      </div>
+
+      <div class="benefit-item">
+        <h3>Residential & Commercial Work</h3>
+        <p>Painting solutions for homes, offices, shops and other properties.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINTING PROCESS -->
+  <section class="extra-section" style="background:#fff;">
+    <div class="section-kicker">HOW WE WORK</div>
+    <h2>Our Painting Process</h2>
+
+    <p>
+      We follow a step-by-step approach to understand your
+      painting requirements and complete the project properly.
+    </p>
+
+    <div class="process-grid">
+      <div class="process-item">
+        <h3>01. Site Inspection</h3>
+        <p>We understand your requirements and check the wall or surface condition.</p>
+      </div>
+
+      <div class="process-item">
+        <h3>02. Surface Preparation</h3>
+        <p>Surfaces are prepared through cleaning, repairs and other necessary work.</p>
+      </div>
+
+      <div class="process-item">
+        <h3>03. Primer & Painting</h3>
+        <p>Suitable primer and paint are applied according to the project requirements.</p>
+      </div>
+
+      <div class="process-item">
+        <h3>04. Final Inspection</h3>
+        <p>We review the completed work and check the overall finishing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="section-kicker">COMMON QUESTIONS</div>
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>What painting services do you provide in Ahmedabad?</summary>
+      <p>HAARVI PAINTING WORKS provides interior painting, exterior painting, texture painting, waterproofing, wall putty and finishing, and commercial painting services in Ahmedabad.</p>
+    </details>
+
+    <details>
+      <summary>How much does house painting cost?</summary>
+      <p>Painting costs depend on the area, wall condition, paint type, number of coats and surface preparation required. Contact us for a project estimate.</p>
+    </details>
+
+    <details>
+      <summary>Do you provide interior and exterior painting?</summary>
+      <p>Yes. We provide interior and exterior painting solutions for residential and commercial properties.</p>
+    </details>
+
+    <details>
+      <summary>Can you help with wall colour selection?</summary>
+      <p>Yes. We can help you consider suitable colour combinations based on your rooms, lighting and design preferences.</p>
+    </details>
+
+    <details>
+      <summary>Do you provide waterproofing services?</summary>
+      <p>Yes. We provide waterproofing solutions for terraces, roofs, bathrooms and damp-prone walls, depending on the surface condition.</p>
+    </details>
+
+    <details>
+      <summary>How can I get a painting quotation?</summary>
+      <p>Contact us through WhatsApp at 8511225478 and share your painting requirements. We can discuss your project and the next steps.</p>
+    </details>
+  </section>
+
+  <!-- CONTACT -->
   <section class="services-contact">
     <div class="section-kicker">LET'S START YOUR PROJECT</div>
     <h2>Ready to Transform Your Space?</h2>
-    <p>Contact HAARVI PAINTING WORKS for your painting
-    requirements and project enquiry.</p>
+
+    <p>
+      Contact HAARVI PAINTING WORKS for professional painting
+      and finishing services in Ahmedabad.
+      Let's discuss your next painting project.
+    </p>
 
     <a class="button button-light"
        href="https://wa.me/918511225478"
@@ -310,11 +638,8 @@
 
 <footer class="footer">
   <a class="footer-brand" href="./index.html">
-    <img src="./haarvi-mark%20(1).webp"
-         alt="HAARVI Logo">
-    <span>HAARVI
-      <small>PAINTING WORKS</small>
-    </span>
+    <img src="./haarvi-mark%20(1).webp" alt="HAARVI Logo">
+    <span>HAARVI<small>PAINTING WORKS</small></span>
   </a>
 
   <p>Bringing fresh colour to the places you call home.</p>
@@ -324,7 +649,7 @@
   </span>
 </footer>
 
-<!-- WhatsApp Floating Icon -->
+<!-- WHATSAPP FLOATING ICON -->
 <a href="https://wa.me/918511225478"
    target="_blank"
    rel="noopener"
@@ -347,32 +672,22 @@
   ☎
 </a>
 
-<!-- AUTOMATIC SLIDESHOW SCRIPT -->
+<!-- AUTOMATIC HERO SLIDESHOW -->
 <script>
 (function () {
-
   const section = document.querySelector('.services-hero');
-
   if (!section) return;
 
-  const slides = section.querySelectorAll(
-    '.services-hero-slide'
-  );
-
+  const slides = section.querySelectorAll('.services-hero-slide');
   if (slides.length < 2) return;
 
   let currentSlide = 0;
 
   setInterval(function () {
-
     slides[currentSlide].classList.remove('active');
-
     currentSlide = (currentSlide + 1) % slides.length;
-
     slides[currentSlide].classList.add('active');
-
   }, 5000);
-
 })();
 </script>
 
