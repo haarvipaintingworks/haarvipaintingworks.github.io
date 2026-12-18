@@ -45,6 +45,33 @@
     footer{background:#0b2033;color:#d6e1e9;text-align:center;padding:19px;font-size:13px}
     @media(max-width:800px){.brand-grid,.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.hero{padding:58px 18px}.brand-grid,.collection-grid{grid-template-columns:1fr}.brand-card{min-height:0}.collection-panel{padding:18px}.section{padding:40px 0}}
+  
+    /* Request a Free Quote form styles */
+.inquiry-section{padding:70px 12%;background:#f6f7f9}
+.inquiry-wrap{max-width:850px;margin:28px auto 0;background:#fff;padding:clamp(22px,4vw,42px);border:1px solid #e3e8ef;box-shadow:0 12px 35px rgba(20,47,85,.07)}
+.inquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.inquiry-field{display:flex;flex-direction:column;gap:8px}
+.inquiry-field.full{grid-column:1/-1}
+.inquiry-field label{font-size:14px;font-weight:600;color:#142f55}
+.inquiry-field input,.inquiry-field select,.inquiry-field textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #d5dce6;border-radius:5px;background:#fff;color:#24364d;font:inherit}
+.inquiry-field textarea{min-height:125px;resize:vertical}
+.inquiry-field input:focus,.inquiry-field select:focus,.inquiry-field textarea:focus{outline:2px solid #9bb2d0;border-color:#142f55}
+.inquiry-submit{margin-top:22px;border:0;cursor:pointer;padding:14px 24px;background:#142f55;color:#fff;border-radius:5px;font-weight:700;font-size:15px}
+.inquiry-submit:hover{background:#254d7c}
+.inquiry-submit:disabled{opacity:.65;cursor:wait}
+.inquiry-note{font-size:13px;color:#68778b;margin-top:12px}
+.inquiry-status{margin-top:14px;font-size:14px;color:#a32626}
+.inquiry-honeypot{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.success-overlay{position:fixed;inset:0;background:rgba(8,24,45,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:100000}
+.success-overlay.show{display:flex}
+.success-card{position:relative;z-index:2;width:min(440px,100%);box-sizing:border-box;background:#fff;text-align:center;padding:42px 28px;border-radius:14px;box-shadow:0 20px 70px rgba(0,0,0,.25)}
+.success-check{width:70px;height:70px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#e7f5ec;color:#21864a;font-size:38px;font-weight:700}
+.success-card h2{color:#142f55;margin:0 0 10px;font-size:29px}
+.success-card p{color:#5b6878;line-height:1.7;margin:0}
+#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+@media(max-width:600px){.inquiry-section{padding:50px 8%}.inquiry-grid{grid-template-columns:1fr}.inquiry-field.full{grid-column:auto}}
+
+
   </style>
 <style>
 .shared-enquiry-section{width:100%;padding:clamp(48px,6vw,82px) clamp(18px,7%,100px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,7vw,90px);align-items:center;background:#fff;scroll-margin-top:90px}
@@ -162,34 +189,70 @@
     <p>Contact HAARVI PAINTING WORKS for painting assistance in Ahmedabad.</p>
     <a class="action" href="https://wa.me/918511225478" target="_blank" rel="noopener">Enquire on WhatsApp</a>
   </section>
-  <section class="shared-enquiry-section" id="contact-enquiry">
-  <div class="shared-contact-copy">
-    <div class="section-kicker">LET'S GET STARTED</div>
-    <h2>Ready for a<br><em>fresh coat?</em></h2>
-    <p>Tell us a little about your painting project. We'll be happy to hear from you.</p>
-    <div class="shared-contact-details">
-      <span>WHATSAPP</span><strong><a href="https://wa.me/918511225478" target="_blank" rel="noopener">+91 85112 25478</a></strong>
-      <span>SERVICE LOCATION</span><strong>Ahmedabad, Gujarat</strong>
-    </div>
+  <section class="inquiry-section" id="inquiry">
+  <div class="section-heading">
+    <div><div class="section-kicker">SEND YOUR REQUIREMENTS</div><h2>Request a <em>Free Quote</em></h2></div>
+    <p>Share a few details about your project. Our team will get in touch with you.</p>
   </div>
-  <form class="enquiry-form" id="sharedEnquiryForm">
-    <label>Your name<input name="name" type="text" placeholder="Enter your name" required></label>
-    <label>Phone number<input name="phone" type="tel" inputmode="tel" placeholder="Enter your phone number" required></label>
-    <label>Service required<select name="service" required>
-      <option value="">Choose a service</option>
-      <option value="Interior Painting" >Interior Painting</option>
-      <option value="Exterior Painting" >Exterior Painting</option>
-      <option value="Texture & Decorative Painting" >Texture &amp; Decorative Painting</option>
-      <option value="Wall Putty & Finishing" >Wall Putty &amp; Finishing</option>
-      <option value="Waterproofing" >Waterproofing</option>
-      <option value="Commercial & Complete Makeover" >Commercial &amp; Complete Makeover</option>
-      <option value="Other" selected>Other</option>
-    </select></label>
-    <label>Tell us about your project<textarea name="message" rows="3" placeholder="Your location, home size or project details"></textarea></label>
-    <button class="button-dark" type="submit">Send Enquiry on WhatsApp ↗</button>
-    <small class="form-note">Your enquiry will open in WhatsApp for you to send.</small>
-  </form>
+  <div class="inquiry-wrap">
+   <form id="inquiryForm" action="https://formspree.io/f/xpprleld" method="POST">
+      <div class="inquiry-grid">
+        <div class="inquiry-field">
+          <label for="inq-name">Full Name *</label>
+          <input id="inq-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="inquiry-field">
+          <label for="inq-phone">Mobile Number *</label>
+          <input id="inq-phone" name="phone" type="tel" autocomplete="tel" pattern="[0-9+\-\s()]{8,18}" required>
+        </div>
+        <div class="inquiry-field">
+          <label for="inq-email">Email Address</label>
+          <input id="inq-email" name="email" type="email" autocomplete="email">
+        </div>
+        <div class="inquiry-field">
+          <label for="inq-service">Service Required *</label>
+          <select id="inq-service" name="service" required>
+            <option value="">Select a service</option>
+            <option>Interior Painting</option><option>Exterior Painting</option>
+            <option>Texture Painting</option><option>Waterproofing</option>
+            <option>Wall Putty &amp; Finishing</option><option>Commercial Painting</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="inquiry-field">
+          <label for="inq-property">Property Type</label>
+          <select id="inq-property" name="property">
+            <option value="">Select property type</option>
+            <option>Home / Apartment</option><option>Office</option><option>Shop / Showroom</option><option>Other Commercial Property</option>
+          </select>
+        </div>
+        <div class="inquiry-field">
+          <label for="inq-location">Project Location *</label>
+          <input id="inq-location" name="location" type="text" placeholder="Area / City" required>
+        </div>
+        <div class="inquiry-field full">
+          <label for="inq-message">Project Details</label>
+          <textarea id="inq-message" name="message" placeholder="Tell us about your painting requirements..."></textarea>
+        </div>
+      </div>
+      <div class="inquiry-honeypot" aria-hidden="true">
+        <label for="inq-website">Leave this field empty</label>
+        <input id="inq-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="inquiry-submit" id="inquirySubmit" type="submit">Submit Inquiry ↗</button>
+      <p class="inquiry-note">Your details will only be used to respond to your enquiry.</p>
+      <p class="inquiry-status" id="inquiryStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
 </section>
+<div class="success-overlay" id="successOverlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+  <canvas id="confettiCanvas"></canvas>
+  <div class="success-card">
+    <div class="success-check">✓</div>
+    <h2 id="successTitle">Thank You!</h2>
+    <p>Your inquiry has been submitted successfully.<br>We will contact you soon.</p>
+  </div>
+</div>
 <footer class="footer contact-footer" style="background:#0d2342;color:#fff;padding:24px 6%;display:grid;grid-template-columns:minmax(180px,0.9fr) minmax(260px,1.35fr) minmax(250px,1.1fr);align-items:center;gap:28px;">
   <div style="display:flex;align-items:center;gap:12px;min-width:0;">
     <img src="./haarvi-mark%20(1).webp" alt="HAARVI PAINTING WORKS Logo" width="58" height="58" style="width:58px;height:58px;object-fit:contain;flex-shrink:0;">
@@ -244,5 +307,67 @@
 </script>
 
 <script src="./script.js"></script>
+<script>
+(function(){
+  const form = document.getElementById('inquiryForm');
+  if (!form) return;
+  const submit = document.getElementById('inquirySubmit');
+  const status = document.getElementById('inquiryStatus');
+  const overlay = document.getElementById('successOverlay');
+
+  function launchConfetti(){
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.scale(dpr,dpr);
+    const pieces = Array.from({length:150},()=>({
+      x:Math.random()*window.innerWidth,
+      y:-20-Math.random()*window.innerHeight*.5,
+      w:5+Math.random()*7,h:7+Math.random()*9,
+      vx:(Math.random()-.5)*4,vy:2+Math.random()*4,
+      angle:Math.random()*Math.PI,spin:(Math.random()-.5)*.2,
+      color:['#d4af37','#142f55','#e66b45','#4b9b71','#8a6bc1'][Math.floor(Math.random()*5)]
+    }));
+    let frame=0;
+    function draw(){
+      ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+      pieces.forEach(p=>{
+        p.x+=p.vx;p.y+=p.vy;p.angle+=p.spin;p.vy+=.025;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);
+        ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+      });
+      frame++;
+      if(frame<180) requestAnimationFrame(draw);
+      else ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    }
+    draw();
+  }
+
+  form.addEventListener('submit', async function(event){
+    event.preventDefault();
+    status.textContent='';
+    if(!form.reportValidity()) return;
+    if(form.querySelector('[name="_gotcha"]').value) return;
+    submit.disabled=true;
+    submit.textContent='Submitting...';
+    try{
+      const response=await fetch(form.action,{
+        method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}
+      });
+      if(!response.ok) throw new Error('Submission failed');
+      form.reset();
+      overlay.classList.add('show');
+      launchConfetti();
+      window.setTimeout(()=>{window.location.href='./thank-you.html';},3000);
+    }catch(error){
+      status.textContent='Sorry, your inquiry could not be submitted. Please try again or contact us on WhatsApp.';
+      submit.disabled=false;
+      submit.textContent='Submit Inquiry ↗';
+    }
+  });
+})();
+</script>
 </body>
 </html>
