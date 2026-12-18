@@ -148,7 +148,36 @@
       .values{margin-top:40px}
       .values div{font-size:10px}
     }
-  </style>
+  
+/* Home page Request a Free Quote form */
+.home-quote-wrap{width:100%;max-width:640px;margin-left:auto;background:#fff;padding:clamp(20px,3vw,34px);border:1px solid #e3e8ef;box-shadow:0 12px 35px rgba(20,47,85,.07)}
+.home-quote-heading{margin-bottom:20px}.home-quote-heading h2{font-size:clamp(25px,3vw,36px);margin:8px 0;color:#142f55}.home-quote-heading p{margin:0;color:#68778b;font-size:14px}
+{padding:70px 12%;background:#f6f7f9}
+.home-quote-wrap form{max-width:850px;margin:28px auto 0;background:#fff;padding:clamp(22px,4vw,42px);border:1px solid #e3e8ef;box-shadow:0 12px 35px rgba(20,47,85,.07)}
+.home-quote-wrap .inquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.home-quote-wrap .inquiry-field{display:flex;flex-direction:column;gap:8px}
+.home-quote-wrap .inquiry-field.full{grid-column:1/-1}
+.home-quote-wrap .inquiry-field label{font-size:14px;font-weight:600;color:#142f55}
+.home-quote-wrap .inquiry-field input,.home-quote-wrap .inquiry-field select,.home-quote-wrap .inquiry-field textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #d5dce6;border-radius:5px;background:#fff;color:#24364d;font:inherit}
+.home-quote-wrap .inquiry-field textarea{min-height:125px;resize:vertical}
+.home-quote-wrap .inquiry-field input:focus,.home-quote-wrap .inquiry-field select:focus,.home-quote-wrap .inquiry-field textarea:focus{outline:2px solid #9bb2d0;border-color:#142f55}
+.home-quote-wrap .inquiry-submit{margin-top:22px;border:0;cursor:pointer;padding:14px 24px;background:#142f55;color:#fff;border-radius:5px;font-weight:700;font-size:15px}
+.home-quote-wrap .inquiry-submit:hover{background:#254d7c}
+.home-quote-wrap .inquiry-submit:disabled{opacity:.65;cursor:wait}
+.home-quote-wrap .inquiry-note{font-size:13px;color:#68778b;margin-top:12px}
+.home-quote-wrap .inquiry-status{margin-top:14px;font-size:14px;color:#a32626}
+.home-quote-wrap .inquiry-honeypot{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.success-overlay{position:fixed;inset:0;background:rgba(8,24,45,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:100000}
+.success-overlay.show{display:flex}
+.success-card{position:relative;z-index:2;width:min(440px,100%);box-sizing:border-box;background:#fff;text-align:center;padding:42px 28px;border-radius:14px;box-shadow:0 20px 70px rgba(0,0,0,.25)}
+.success-check{width:70px;height:70px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#e7f5ec;color:#21864a;font-size:38px;font-weight:700}
+.success-card h2{color:#142f55;margin:0 0 10px;font-size:29px}
+.success-card p{color:#5b6878;line-height:1.7;margin:0}
+#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+@media(max-width:600px){.home-quote-wrap .inquiry-grid{grid-template-columns:1fr}.home-quote-wrap .inquiry-field.full{grid-column:auto}}
+
+</style>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HKX7PRZZCY"></script>
   <script>
@@ -351,38 +380,66 @@
           <strong data-en="Ahmedabad, Gujarat" data-gu="અમદાવાદ, ગુજરાત">Ahmedabad, Gujarat</strong>
         </div>
       </div>
-      <form class="enquiry-form" id="enquiryForm">
-        <label>
-          <span data-en="Your name" data-gu="તમારું નામ">Your name</span>
-          <input name="name" type="text" placeholder="Enter your name" data-placeholder-en="Enter your name" data-placeholder-gu="તમારું નામ દાખલ કરો" required />
-        </label>
-        <label>
-          <span data-en="Phone number" data-gu="ફોન નંબર">Phone number</span>
-          <input name="phone" type="tel" placeholder="Enter your phone number" data-placeholder-en="Enter your phone number" data-placeholder-gu="તમારો ફોન નંબર દાખલ કરો" required />
-        </label>
-        <label>
-          <span data-en="Service required" data-gu="જરૂરી સેવા">Service required</span>
-          <select name="service" required>
-            <option value="" data-en="Choose a service" data-gu="સેવા પસંદ કરો">Choose a service</option>
-            <option value="Interior Painting" data-en="Interior Painting" data-gu="ઇન્ટિરિયર પેઇન્ટિંગ">Interior Painting</option>
-            <option value="Exterior Painting" data-en="Exterior Painting" data-gu="એક્સટીરિયર પેઇન્ટિંગ">Exterior Painting</option>
-            <option value="Texture & Decorative Painting" data-en="Texture & Decorative Painting" data-gu="ટેક્સચર અને ડેકોરેટિવ પેઇન્ટિંગ">Texture &amp; Decorative Painting</option>
-            <option value="Wall Putty & Finishing" data-en="Wall Putty & Finishing" data-gu="વોલ પુટ્ટી અને ફિનિશિંગ">Wall Putty &amp; Finishing</option>
-            <option value="Waterproofing" data-en="Waterproofing" data-gu="વોટરપ્રૂફિંગ">Waterproofing</option>
-            <option value="Commercial & Complete Makeover" data-en="Commercial & Complete Makeover" data-gu="કોમર્શિયલ અને સંપૂર્ણ મેકઓવર">Commercial &amp; Complete Makeover</option>
-            <option value="Other" data-en="Other" data-gu="અન્ય">Other</option>
+      <div class="home-quote-wrap">
+  <div class="home-quote-heading"><div class="section-kicker">SEND YOUR REQUIREMENTS</div><h2>Request a <em>Free Quote</em></h2><p>Share a few details about your project. Our team will get in touch with you.</p></div>
+  <form id="homeQuoteForm" action="https://formspree.io/f/xpprleld" method="POST">
+      <div class="inquiry-grid">
+        <div class="inquiry-field">
+          <label for="home-inq-name">Full Name *</label>
+          <input id="home-inq-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="inquiry-field">
+          <label for="home-inq-phone">Mobile Number *</label>
+          <input id="home-inq-phone" name="phone" type="tel" autocomplete="tel" pattern="[0-9+\-\s()]{8,18}" required>
+        </div>
+        <div class="inquiry-field">
+          <label for="home-inq-email">Email Address</label>
+          <input id="home-inq-email" name="email" type="email" autocomplete="email">
+        </div>
+        <div class="inquiry-field">
+          <label for="home-inq-service">Service Required *</label>
+          <select id="home-inq-service" name="service" required>
+            <option value="">Select a service</option>
+            <option>Interior Painting</option><option>Exterior Painting</option>
+            <option>Texture Painting</option><option>Waterproofing</option>
+            <option>Wall Putty &amp; Finishing</option><option>Commercial Painting</option>
+            <option>Other</option>
           </select>
-        </label>
-        <label>
-          <span data-en="Tell us about your project" data-gu="તમારા પ્રોજેક્ટ વિશે જણાવો">Tell us about your project</span>
-          <textarea name="message" rows="3" placeholder="Your location, home size or project details" data-placeholder-en="Your location, home size or project details" data-placeholder-gu="તમારો વિસ્તાર, ઘરની સાઇઝ અથવા પ્રોજેક્ટની વિગત"></textarea>
-        </label>
-        <button class="button button-dark" type="submit">
-          <span data-en="Send Enquiry on WhatsApp" data-gu="વોટ્સએપ પર પૂછપરછ મોકલો">Send Enquiry on WhatsApp</span> <span>↗</span>
-        </button>
-        <small class="form-note" data-en="Your enquiry will open in WhatsApp for you to send." data-gu="તમારી પૂછપરછ મોકલવા માટે WhatsApp માં ખુલશે.">Your enquiry will open in WhatsApp for you to send.</small>
-      </form>
+        </div>
+        <div class="inquiry-field">
+          <label for="home-inq-property">Property Type</label>
+          <select id="home-inq-property" name="property">
+            <option value="">Select property type</option>
+            <option>Home / Apartment</option><option>Office</option><option>Shop / Showroom</option><option>Other Commercial Property</option>
+          </select>
+        </div>
+        <div class="inquiry-field">
+          <label for="home-inq-location">Project Location *</label>
+          <input id="home-inq-location" name="location" type="text" placeholder="Area / City" required>
+        </div>
+        <div class="inquiry-field full">
+          <label for="home-inq-message">Project Details</label>
+          <textarea id="home-inq-message" name="message" placeholder="Tell us about your painting requirements..."></textarea>
+        </div>
+      </div>
+      <div class="inquiry-honeypot" aria-hidden="true">
+        <label for="home-inq-website">Leave this field empty</label>
+        <input id="home-inq-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="inquiry-submit" id="homeInquirySubmit" type="submit">Submit Inquiry ↗</button>
+      <p class="inquiry-note">Your details will only be used to respond to your enquiry.</p>
+      <p class="inquiry-status" id="homeInquiryStatus" role="status" aria-live="polite"></p>
+    </form>
+</div>
     </section>
+<div class="success-overlay" id="homeSuccessOverlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+  <canvas id="homeConfettiCanvas"></canvas>
+  <div class="success-card">
+    <div class="success-check">✓</div>
+    <h2 id="homeSuccessTitle">Thank You!</h2>
+    <p>Your inquiry has been submitted successfully.<br>We will contact you soon.</p>
+  </div>
+</div>
   </main>
 
   <footer class="footer contact-footer" style="background:#0d2342;color:#fff;padding:24px 6%;display:grid;grid-template-columns:minmax(180px,0.9fr) minmax(260px,1.35fr) minmax(250px,1.1fr);align-items:center;gap:28px;">
@@ -416,5 +473,67 @@
     </svg>
   </a>
   <script src="./script.js"></script>
+<script>
+(function(){
+  const form = document.getElementById('homeQuoteForm');
+  if (!form) return;
+  const submit = document.getElementById('homeInquirySubmit');
+  const status = document.getElementById('homeInquiryStatus');
+  const overlay = document.getElementById('homeSuccessOverlay');
+
+  function launchConfetti(){
+    const canvas = document.getElementById('homeConfettiCanvas');
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.scale(dpr,dpr);
+    const pieces = Array.from({length:150},()=>({
+      x:Math.random()*window.innerWidth,
+      y:-20-Math.random()*window.innerHeight*.5,
+      w:5+Math.random()*7,h:7+Math.random()*9,
+      vx:(Math.random()-.5)*4,vy:2+Math.random()*4,
+      angle:Math.random()*Math.PI,spin:(Math.random()-.5)*.2,
+      color:['#d4af37','#142f55','#e66b45','#4b9b71','#8a6bc1'][Math.floor(Math.random()*5)]
+    }));
+    let frame=0;
+    function draw(){
+      ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+      pieces.forEach(p=>{
+        p.x+=p.vx;p.y+=p.vy;p.angle+=p.spin;p.vy+=.025;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);
+        ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+      });
+      frame++;
+      if(frame<180) requestAnimationFrame(draw);
+      else ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    }
+    draw();
+  }
+
+  form.addEventListener('submit', async function(event){
+    event.preventDefault();
+    status.textContent='';
+    if(!form.reportValidity()) return;
+    if(form.querySelector('[name="_gotcha"]').value) return;
+    submit.disabled=true;
+    submit.textContent='Submitting...';
+    try{
+      const response=await fetch(form.action,{
+        method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}
+      });
+      if(!response.ok) throw new Error('Submission failed');
+      form.reset();
+      overlay.classList.add('show');
+      launchConfetti();
+      window.setTimeout(()=>{window.location.href='./thank-you.html';},3000);
+    }catch(error){
+      status.textContent='Sorry, your inquiry could not be submitted. Please try again or contact us on WhatsApp.';
+      submit.disabled=false;
+      submit.textContent='Submit Inquiry ↗';
+    }
+  });
+})();
+</script>
 </body>
 </html>
