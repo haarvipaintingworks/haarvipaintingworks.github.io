@@ -31,7 +31,25 @@
 .detail-cta .button{display:inline-block;margin-top:14px}
 @media(max-width:800px){.detail-content,.faq-section{padding:48px 8%}.detail-hero,.detail-cta{padding:60px 8%}.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.detail-list,.process-grid{grid-template-columns:1fr}}
-</style></head><body>
+</style><style>
+.shared-enquiry-section{width:100%;padding:clamp(48px,6vw,82px) clamp(18px,7%,100px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,7vw,90px);align-items:center;background:#fff;scroll-margin-top:90px}
+.shared-enquiry-section .shared-contact-copy h2{margin:0 0 18px;color:#142f55;font-family:'Playfair Display',Georgia,serif;font-size:clamp(36px,4.5vw,58px);font-weight:500;line-height:1.12}
+.shared-enquiry-section .shared-contact-copy p{max-width:390px;color:#687384;line-height:1.9}
+.shared-enquiry-section .shared-contact-details{display:grid;gap:8px;margin-top:30px}
+.shared-enquiry-section .shared-contact-details span{margin-top:12px;color:#8a98a9;font-size:10px;letter-spacing:2px}
+.shared-enquiry-section .shared-contact-details strong{color:#142f55;font-size:14px}
+.shared-enquiry-section .shared-contact-details a{color:inherit;text-decoration:none}
+.shared-enquiry-section .enquiry-form{background:#f6f4ef;padding:clamp(22px,3vw,35px);display:grid;gap:16px;border:1px solid #e7e3da}
+.shared-enquiry-section .enquiry-form label{display:grid;gap:8px;color:#142f55;font-size:12px;font-weight:700}
+.shared-enquiry-section .enquiry-form input,.shared-enquiry-section .enquiry-form select,.shared-enquiry-section .enquiry-form textarea{width:100%;min-width:0;border:1px solid #dce1e7;background:#fff;padding:13px;color:#182638;font:13px 'DM Sans','Noto Sans Gujarati',sans-serif}
+.shared-enquiry-section .enquiry-form input:focus,.shared-enquiry-section .enquiry-form select:focus,.shared-enquiry-section .enquiry-form textarea:focus{outline:1px solid #142f55}
+.shared-enquiry-section .enquiry-form textarea{resize:vertical}
+.shared-enquiry-section .button-dark{width:100%;padding:14px 20px;border:0;border-radius:3px;background:#142f55;color:#fff;font-weight:700;cursor:pointer}
+.shared-enquiry-section .button-dark:hover{background:#0d2342}
+.shared-enquiry-section .form-note{color:#687384;font-size:11px;text-align:center}
+@media(max-width:700px){.shared-enquiry-section{grid-template-columns:1fr;gap:26px;padding:52px 20px}.shared-enquiry-section .enquiry-form{padding:22px}}
+</style>
+</head><body>
 <header class="site-header">
 <a class="brand" href="./index.html"><img src="./haarvi-mark%20(1).webp" alt="HAARVI Logo"><span>HAARVI<small>PAINTING WORKS</small></span></a>
 <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" onclick="document.querySelector('.nav-links').classList.toggle('open');this.setAttribute('aria-expanded',document.querySelector('.nav-links').classList.contains('open'))">☰</button>
@@ -45,6 +63,47 @@
 <section class="faq-section"><div class="section-kicker">COMMON QUESTIONS</div><h2>Frequently Asked Questions</h2><details><summary>How often should exterior walls be painted?</summary><p>Usually every 5 to 7 years, depending on weather and paint quality.</p></details><details><summary>Can exterior painting be done in the monsoon?</summary><p>Dry weather is best, so we recommend avoiding heavy rain periods.</p></details><details><summary>Do you provide scaffolding?</summary><p>Yes, we use safe scaffolding for high-rise work.</p></details><details><summary>Do you offer a warranty?</summary><p>Yes, we provide a service warranty on our work.</p></details><details><summary>Is the site visit free?</summary><p>Yes, contact us for a free inspection and quote.</p></details></section>
 <section class="detail-cta"><div class="section-kicker">LET'S DISCUSS YOUR PROJECT</div><h2>Give your building a fresh look! Get a free quote today!</h2><p>Contact HAARVI PAINTING WORKS in Ahmedabad to discuss your requirements and request a quotation.</p><a class="button button-light" href="https://wa.me/918511225478?text=Hi%2C%20I%20need%20exterior%20painting%20service." target="_blank" rel="noopener">Chat with Us on WhatsApp ↗</a></section>
 </main>
+<section class="shared-enquiry-section" id="contact-enquiry">
+  <div class="shared-contact-copy">
+    <div class="section-kicker">LET'S GET STARTED</div>
+    <h2>Ready for a<br><em>fresh coat?</em></h2>
+    <p>Tell us a little about your painting project. We'll be happy to hear from you.</p>
+    <div class="shared-contact-details">
+      <span>WHATSAPP</span><strong><a href="https://wa.me/918511225478" target="_blank" rel="noopener">+91 85112 25478</a></strong>
+      <span>SERVICE LOCATION</span><strong>Ahmedabad, Gujarat</strong>
+    </div>
+  </div>
+  <form class="enquiry-form" id="sharedEnquiryForm">
+    <label>Your name<input name="name" type="text" placeholder="Enter your name" required></label>
+    <label>Phone number<input name="phone" type="tel" inputmode="tel" placeholder="Enter your phone number" required></label>
+    <label>Service required<select name="service" required>
+      <option value="">Choose a service</option>
+      <option value="Interior Painting" >Interior Painting</option>
+      <option value="Exterior Painting" selected>Exterior Painting</option>
+      <option value="Texture & Decorative Painting" >Texture &amp; Decorative Painting</option>
+      <option value="Wall Putty & Finishing" >Wall Putty &amp; Finishing</option>
+      <option value="Waterproofing" >Waterproofing</option>
+      <option value="Commercial & Complete Makeover" >Commercial &amp; Complete Makeover</option>
+      <option value="Other" >Other</option>
+    </select></label>
+    <label>Tell us about your project<textarea name="message" rows="3" placeholder="Your location, home size or project details"></textarea></label>
+    <button class="button-dark" type="submit">Send Enquiry on WhatsApp ↗</button>
+    <small class="form-note">Your enquiry will open in WhatsApp for you to send.</small>
+  </form>
+</section>
 <footer class="footer"><a class="footer-brand" href="./index.html"><img src="./haarvi-mark%20(1).webp" alt="HAARVI Logo"><span>HAARVI<small>PAINTING WORKS</small></span></a><p>Bringing fresh colour to the places you call home.</p><span class="copyright">© 2026 HAARVI PAINTING WORKS. All rights reserved.</span></footer>
 <a href="https://wa.me/918511225478" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="position:fixed;bottom:25px;right:25px;width:60px;height:60px;border-radius:50%;background:#25D366;color:white;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:99999">☎</a>
+<script>
+(function(){
+  const form=document.getElementById('sharedEnquiryForm');
+  if(!form)return;
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    const data=new FormData(form);
+    const message='Hello HAARVI PAINTING WORKS,\n\nName: '+data.get('name')+'\nPhone: '+data.get('phone')+'\nService: '+data.get('service')+'\nProject details: '+(data.get('message')||'Not provided')+'\nLocation: Ahmedabad, Gujarat';
+    window.open('https://wa.me/918511225478?text='+encodeURIComponent(message),'_blank','noopener');
+  });
+})();
+</script>
 </body></html>
