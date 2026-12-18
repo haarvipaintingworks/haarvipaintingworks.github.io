@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://haarvipaintingworks.github.io/paintingworks/sitemap.xml
+Sitemap: https://haarvipaintingworks.github.io/sitemap.xml
