@@ -10,14 +10,15 @@ function setLanguageButton(lang) {
   document.documentElement.lang = lang;
 }
 
-function setGoogleTranslateLanguage(lang) {
+function setGoogleTranslateLanguage(lang, attempts = 20) {
   const combo = document.querySelector('.goog-te-combo');
   if (combo) {
     combo.value = lang;
     combo.dispatchEvent(new Event('change'));
     setLanguageButton(lang);
-  } else {
+  } else if (attempts > 0) {
     pendingLanguage = lang;
+    setTimeout(() => setGoogleTranslateLanguage(lang, attempts - 1), 500);
     loadGoogleTranslate();
   }
 }
@@ -30,17 +31,15 @@ function googleTranslateInit() {
     autoDisplay: false
   }, 'google_translate_element');
   translateReady = true;
-  const lang = pendingLanguage;
-  pendingLanguage = null;
   setTimeout(() => {
     const combo = document.querySelector('.goog-te-combo');
-    if (combo) {
-      combo.addEventListener('change', () => setLanguageButton(combo.value || 'en'));
-      if (lang) setGoogleTranslateLanguage(lang);
-      else setLanguageButton(currentLanguage);
-    } else if (lang) {
-      pendingLanguage = lang;
-      setTimeout(() => setGoogleTranslateLanguage(lang), 700);
+    if (combo) combo.addEventListener('change', () => setLanguageButton(combo.value || 'en'));
+    if (pendingLanguage) {
+      const lang = pendingLanguage;
+      pendingLanguage = null;
+      setGoogleTranslateLanguage(lang);
+    } else {
+      setLanguageButton(currentLanguage);
     }
   }, 700);
 }
