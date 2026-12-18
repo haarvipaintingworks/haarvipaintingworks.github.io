@@ -88,17 +88,5 @@ if (nav && menuButton) nav.querySelectorAll('a').forEach(link => link.addEventLi
 const yearElement = document.getElementById('year');
 if (yearElement) yearElement.textContent = new Date().getFullYear();
 
-const enquiryForm = document.getElementById('enquiryForm');
-if (enquiryForm) enquiryForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const name = data.get('name');
-  const phone = data.get('phone');
-  const service = data.get('service');
-  const details = data.get('message');
-  const message = currentLanguage === 'gu'
-    ? 'નમસ્તે HAARVI PAINTING WORKS,\\n\\nનામ: ' + name + '\\nફોન નંબર: ' + phone + '\\nસેવા: ' + service + '\\nપ્રોજેક્ટની વિગત: ' + (details || 'આપેલ નથી') + '\\nસ્થળ: અમદાવાદ, ગુજરાત'
-    : 'Hello HAARVI PAINTING WORKS,\\n\\nName: ' + name + '\\nPhone: ' + phone + '\\nService: ' + service + '\\nProject details: ' + (details || 'Not provided') + '\\nLocation: Ahmedabad';
-  window.open('https://wa.me/918511225478?text=' + encodeURIComponent(message), '_blank', 'noopener');
-});
+
 
