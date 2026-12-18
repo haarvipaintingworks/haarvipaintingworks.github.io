@@ -3,92 +3,142 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore Asian Paints colour collections with HAARVI PAINTING WORKS.">
-  <title>Colour Shade Gallery | HAARVI PAINTING WORKS</title>
-  <link rel="stylesheet" href="./style.css">
+  <meta name="description" content="Browse Asian Paints, Birla Opus and Burger paint shade card collections with HAARVI PAINTING WORKS, Ahmedabad.">
+  <meta name="theme-color" content="#102a43">
+  <title>Paint Shade Cards | HAARVI PAINTING WORKS</title>
   <style>
-    .shade-hero{background:#142f55;color:#fff;padding:68px 7%;text-align:center}
-    .shade-hero .eyebrow{letter-spacing:3px;color:#c4d2e4;font-size:10px;font-weight:700}
-    .shade-hero h1{font:500 clamp(36px,5vw,58px)/1.12 Georgia,serif;margin:18px 0}
-    .shade-hero p{max-width:680px;margin:0 auto;color:#d7dfeb;line-height:1.8;font-size:14px}
-    .shade-main{max-width:1120px;margin:0 auto;padding:54px 6% 76px}
-    .shade-intro{text-align:center;margin-bottom:34px}
-    .shade-intro h2{font:500 clamp(27px,3.5vw,40px) Georgia,serif;color:#142f55;margin:0 0 12px}
-    .shade-intro p{color:#66758a;line-height:1.7;font-size:14px}
-    .shade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-    .shade-card{border:1px solid #e3e8ef;background:#fff;padding:24px;box-shadow:0 10px 28px rgba(20,47,85,.05)}
-    .shade-card h3{font:500 23px Georgia,serif;color:#142f55;margin:0 0 8px}
-    .shade-card p{font-size:13px;color:#66758a;line-height:1.7;margin:0 0 16px}
-    .palette-row{display:flex;gap:7px;margin:14px 0 12px}
-    .swatch{height:48px;flex:1;border-radius:2px}
-    .shade-tags{display:flex;flex-wrap:wrap;gap:7px}
-    .shade-tag{font-size:11px;color:#34445b;background:#f3f5f8;padding:7px 9px;border:1px solid #e7ebf0}
-    .catalog-note{margin-top:24px;padding:17px 19px;background:#f6f7f9;color:#58677b;font-size:12px;line-height:1.8}
-    .shade-actions{text-align:center;margin-top:30px}
-    .shade-actions a{display:inline-block;background:#142f55;color:#fff;text-decoration:none;padding:14px 22px;font-size:12px;font-weight:700}
-    @media(max-width:650px){.shade-grid{grid-template-columns:1fr}.shade-card{padding:19px}.shade-hero{padding:52px 6%}}
+    :root{--navy:#102a43;--blue:#176b9a;--gold:#e3b65c;--ink:#182433;--muted:#667789;--paper:#f5f8fb;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .topbar{background:var(--navy);color:#fff;padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .brand{font-weight:800;letter-spacing:1.2px;font-size:18px}.brand span{display:block;color:#c9d7e3;font-size:10px;letter-spacing:2px;font-weight:500}
+    nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}nav a{color:#eef5fa}nav a:hover{color:var(--gold)}
+    .hero{background:linear-gradient(120deg,rgba(10,34,55,.94),rgba(23,107,154,.84)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80') center/cover;color:white;text-align:center;padding:76px 20px 68px}
+    .eyebrow{text-transform:uppercase;letter-spacing:3px;color:#f3ce83;font-size:12px;font-weight:700}
+    h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:12px 0}
+    .hero p{max-width:700px;margin:0 auto;color:#e4edf4;font-size:16px}
+    .wrap{width:min(1120px,90%);margin:0 auto}
+    .section{padding:54px 0}.section-head{text-align:center;margin-bottom:28px}
+    .section-head h2{font-size:30px;margin:0 0 8px;color:var(--navy)}.section-head p{margin:0;color:var(--muted)}
+    .brand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .brand-card{background:#fff;border:1px solid #e2eaf0;border-radius:17px;padding:27px 23px;box-shadow:0 9px 28px rgba(16,42,67,.06);display:flex;flex-direction:column;min-height:230px;transition:.2s}
+    .brand-card:hover{transform:translateY(-4px);box-shadow:0 15px 34px rgba(16,42,67,.12)}
+    .brand-mark{width:48px;height:48px;border-radius:13px;background:#eaf3f8;color:var(--blue);display:grid;place-items:center;font-size:20px;font-weight:800;margin-bottom:16px}
+    .brand-card h3{margin:0 0 7px;font-size:21px;color:var(--navy)}.brand-card p{margin:0 0 20px;color:var(--muted);font-size:14px}
+    .action{margin-top:auto;border:0;border-radius:9px;background:var(--navy);color:#fff;padding:12px 16px;font-weight:700;cursor:pointer;text-align:center;font-size:14px}
+    .action:hover{background:var(--blue)}.soon{background:#eef1f4;color:#647486;cursor:default}
+    .collections{display:none;padding:0 0 55px}.collections.active{display:block}
+    .collection-panel{background:#fff;border:1px solid #e1e9ef;border-radius:18px;padding:28px;box-shadow:0 8px 24px rgba(16,42,67,.05)}
+    .panel-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+    .panel-top h2{margin:0;color:var(--navy);font-size:27px}.back{border:1px solid #cbd8e2;background:#fff;color:var(--navy);padding:9px 13px;border-radius:8px;cursor:pointer;font-weight:700}
+    .collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+    .collection{border:1px solid #e3eaf0;border-radius:13px;padding:20px;background:#fbfdff;display:flex;flex-direction:column;min-height:190px}
+    .collection .tag{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--blue);font-weight:800}
+    .collection h3{margin:8px 0;color:var(--navy);font-size:19px}.collection p{margin:0 0 17px;color:var(--muted);font-size:13px}
+    .collection .action{display:block}
+    .note{font-size:12px;color:#657789;margin:22px 0 0}
+    .contact{background:#eaf1f6;text-align:center;padding:36px 20px}.contact h2{color:var(--navy);margin:0 0 7px}.contact p{margin:0 0 17px;color:var(--muted)}
+    footer{background:#0b2033;color:#d6e1e9;text-align:center;padding:19px;font-size:13px}
+    @media(max-width:800px){.brand-grid,.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.topbar{justify-content:center;text-align:center}nav{justify-content:center;gap:14px}.hero{padding:58px 18px}.brand-grid,.collection-grid{grid-template-columns:1fr}.brand-card{min-height:0}.collection-panel{padding:18px}.section{padding:40px 0}}
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./index.html" aria-label="HAARVI Painting Works home">
-        <img src="./haarvi-mark.webp" alt="HAARVI logo">
-        <span>HAARVI<small>PAINTING WORKS</small></span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="./index.html">Home</a>
-        <a href="./services.html">Services</a>
-        <a href="./shade-cards.html" aria-current="page">Colour Shades</a>
-        <a href="./index.html#contact" class="nav-cta">Get a Quote</a>
-      </nav>
-      <a class="mobile-home-link" href="./index.html">Home</a>
-    </div>
+  <header class="topbar">
+    <a class="brand" href="index.html">HAARVI PAINTING WORKS<span>COLOUR • CARE • CRAFT</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="shade-cards.html">Shade Cards</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
   </header>
-  <main>
-    <section class="shade-hero">
-      <div class="eyebrow">HAARVI PAINTING WORKS · COLOUR INSPIRATION</div>
-      <h1>Find Your Perfect Shade</h1>
-      <p>Explore curated Asian Paints collections and discover colour directions for your home. Final shade selection should always be confirmed with the original physical shade card.</p>
+
+  <section class="hero">
+    <div class="eyebrow">Colour Inspiration</div>
+    <h1>Find Your Perfect Shade</h1>
+    <p>Browse paint shade card collections from popular brands and choose the colour direction that suits your space.</p>
+  </section>
+
+  <main class="wrap">
+    <section class="section" id="brands">
+      <div class="section-head">
+        <h2>Explore Shade Cards by Brand</h2>
+        <p>Select a paint brand to view its available collections.</p>
+      </div>
+      <div class="brand-grid">
+        <article class="brand-card">
+          <div class="brand-mark">AP</div>
+          <h3>Asian Paints</h3>
+          <p>Browse designer palettes and specialist wood finish collections.</p>
+          <button class="action" onclick="showCollections('asian')">View Collections →</button>
+        </article>
+        <article class="brand-card">
+          <div class="brand-mark">BO</div>
+          <h3>Birla Opus</h3>
+          <p>Shade card collections will be added here soon.</p>
+          <span class="action soon">Coming Soon</span>
+        </article>
+        <article class="brand-card">
+          <div class="brand-mark">B</div>
+          <h3>Burger</h3>
+          <p>Shade card collections will be added here soon.</p>
+          <span class="action soon">Coming Soon</span>
+        </article>
+      </div>
     </section>
-    <section class="shade-main">
-      <div class="shade-intro">
-        <h2>Asian Paints Collections</h2>
-        <p>Choose a collection to begin exploring its colour mood and signature shades.</p>
+
+    <section class="collections" id="asian">
+      <div class="collection-panel">
+        <div class="panel-top">
+          <h2>Asian Paints Collections</h2>
+          <button class="back" onclick="hideCollections()">← All Brands</button>
+        </div>
+        <div class="collection-grid">
+          <article class="collection">
+            <span class="tag">Designer Palette</span>
+            <h3>Shvet – Royale Designer Palette</h3>
+            <p>Whites, ivories and creams, plus neutral and pastel shade stories.</p>
+            <a class="action" href="assets/shade-cards/Asian-Paints-Shvet-Brochure.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+          </article>
+          <article class="collection">
+            <span class="tag">Designer Palette</span>
+            <h3>Ultima – Luxindica</h3>
+            <p>Whites, ivories, creams, pastels, neutrals, sandstones and terracotta.</p>
+            <a class="action" href="assets/shade-cards/Asian-Paints-Ultima-Luxindica.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+          </article>
+          <article class="collection">
+            <span class="tag">Wood Finish</span>
+            <h3>WoodTech Insignia</h3>
+            <p>Chrome, metallic shades and special-effect finishes for wooden surfaces.</p>
+            <a class="action" href="assets/shade-cards/Asian-Paints-WoodTech-Insignia.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+          </article>
+        </div>
+        <p class="note">Note: Screen colours are indicative only. Actual shades may vary due to screen settings, lighting and surface finish. Please confirm the final shade using the original physical shade card or an authorised dealer.</p>
       </div>
-      <div class="shade-grid">
-        <article class="shade-card">
-          <h3>Royale Designer Palette</h3>
-          <p>Exclusive designer colour stories inspired by Indian heritage and interiors.</p>
-          <div class="palette-row" aria-label="Representative palette colours">
-            <span class="swatch" style="background:#f1e9cf"></span><span class="swatch" style="background:#b8a99a"></span><span class="swatch" style="background:#8e5d58"></span><span class="swatch" style="background:#17634f"></span><span class="swatch" style="background:#102d5b"></span>
-          </div>
-          <div class="shade-tags"><span class="shade-tag">Calcutta Rain · SA03</span><span class="shade-tag">Ivory Stain · SA09</span><span class="shade-tag">Warm Tobacco · SA13</span><span class="shade-tag">Zambian Emerald · SA23</span><span class="shade-tag">Coromandel Indigo · SA35</span></div>
-        </article>
-        <article class="shade-card">
-          <h3>Shvet · Whites &amp; Creams</h3>
-          <p>A selection of soft whites, ivories and gentle neutral tones from the Shvet brochure.</p>
-          <div class="palette-row"><span class="swatch" style="background:#fffde8"></span><span class="swatch" style="background:#eee7d7"></span><span class="swatch" style="background:#d8cbb9"></span><span class="swatch" style="background:#c8c4b5"></span><span class="swatch" style="background:#b6a999"></span></div>
-          <div class="shade-tags"><span class="shade-tag">SV shade collection</span><span class="shade-tag">Whites</span><span class="shade-tag">Ivories</span><span class="shade-tag">Creams</span></div>
-        </article>
-        <article class="shade-card">
-          <h3>Ultima · Luxindica</h3>
-          <p>Designer colour stories drawing inspiration from Indian architecture, heritage and craft.</p>
-          <div class="palette-row"><span class="swatch" style="background:#d8bd91"></span><span class="swatch" style="background:#9b6a50"></span><span class="swatch" style="background:#b9b8a0"></span><span class="swatch" style="background:#6c8c7b"></span><span class="swatch" style="background:#7e344c"></span></div>
-          <div class="shade-tags"><span class="shade-tag">Pastels</span><span class="shade-tag">Creams</span><span class="shade-tag">Heritage palettes</span><span class="shade-tag">SV01–SV45 range shown in booklet</span></div>
-        </article>
-        <article class="shade-card">
-          <h3>WoodTech · Insignia</h3>
-          <p>Special-effect and designer finish inspiration for wood surfaces and feature details.</p>
-          <div class="palette-row"><span class="swatch" style="background:#9a7650"></span><span class="swatch" style="background:#6f503c"></span><span class="swatch" style="background:#b7a17b"></span><span class="swatch" style="background:#4f5557"></span><span class="swatch" style="background:#b7b8b5"></span></div>
-          <div class="shade-tags"><span class="shade-tag">Chrome effects</span><span class="shade-tag">Metallic effects</span><span class="shade-tag">Special finishes</span></div>
-        </article>
-      </div>
-      <div class="catalog-note"><strong>Colour accuracy:</strong> The on-screen swatches are illustrative previews, not guaranteed paint matches. Screen settings, lighting and surface finish can change how a colour appears. Please verify the final shade and code against the original Asian Paints shade card or with an authorised dealer. The uploaded catalogues are copyright material; this page provides a brief customer-facing index rather than reproducing the full brochures.</div>
-      <div class="shade-actions"><a href="./index.html#contact">Enquire About a Colour ↗</a></div>
     </section>
   </main>
-  <footer style="text-align:center;padding:22px;color:#69778a;font-size:12px">© <span id="shadeYear"></span> HAARVI PAINTING WORKS. All rights reserved.</footer>
-  <script>document.getElementById('shadeYear').textContent=new Date().getFullYear();</script>
+
+  <section class="contact" id="contact">
+    <h2>Need Help Choosing a Colour?</h2>
+    <p>Contact HAARVI PAINTING WORKS for painting assistance in Ahmedabad.</p>
+    <a class="action" href="https://wa.me/918511225478" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+  </section>
+  <footer>© <span id="year"></span> HAARVI PAINTING WORKS. All rights reserved.</footer>
+
+  <script>
+    function showCollections(id){
+      document.getElementById(id).classList.add('active');
+      document.getElementById('brands').style.display='none';
+      document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function hideCollections(){
+      document.getElementById('asian').classList.remove('active');
+      document.getElementById('brands').style.display='block';
+      document.getElementById('brands').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
 </body>
 </html>
