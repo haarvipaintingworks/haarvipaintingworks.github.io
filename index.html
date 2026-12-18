@@ -366,22 +366,12 @@
       </div>
     </section>
 
-    <section class="contact section" id="contact">
-      <div class="contact-copy">
-        <div class="section-kicker" data-en="LET'S GET STARTED" data-gu="ચાલો શરૂઆત કરીએ">LET'S GET STARTED</div>
-        <h2 data-en="Ready for a<br><em>fresh coat?</em>" data-gu="ઘરને આપવા માંગો છો<br><em>નવો રંગ?</em>">Ready for a<br /><em>fresh coat?</em></h2>
-        <p data-en="Tell us a little about your painting project. We'll be happy to hear from you." data-gu="તમારા પેઇન્ટિંગ પ્રોજેક્ટ વિશે અમને જણાવો. અમને તમારી મદદ કરવામાં આનંદ થશે.">Tell us a little about your painting project. We'll be happy to hear from you.</p>
-        <div class="contact-details">
-          <span data-en="WHATSAPP" data-gu="વોટ્સએપ">WHATSAPP</span>
-          <strong>
-            <a href="https://wa.me/918511225478" target="_blank" rel="noopener">+91 85112 25478</a>
-          </strong>
-          <span data-en="SERVICE LOCATION" data-gu="સેવાનું સ્થળ">SERVICE LOCATION</span>
-          <strong data-en="Ahmedabad, Gujarat" data-gu="અમદાવાદ, ગુજરાત">Ahmedabad, Gujarat</strong>
-        </div>
-      </div>
-      <div class="home-quote-wrap">
-  <div class="home-quote-heading"><div class="section-kicker">SEND YOUR REQUIREMENTS</div><h2>Request a <em>Free Quote</em></h2><p>Share a few details about your project. Our team will get in touch with you.</p></div>
+<section class="inquiry-section" id="contact">
+  <div class="section-heading">
+    <div><div class="section-kicker">SEND YOUR REQUIREMENTS</div><h2>Request a <em>Free Quote</em></h2></div>
+    <p>Share a few details about your project. Our team will get in touch with you.</p>
+  </div>
+  <div class="inquiry-wrap">
   <form id="homeQuoteForm" action="https://formspree.io/f/xpprleld" method="POST">
       <div class="inquiry-grid">
         <div class="inquiry-field">
@@ -430,8 +420,8 @@
       <p class="inquiry-note">Your details will only be used to respond to your enquiry.</p>
       <p class="inquiry-status" id="homeInquiryStatus" role="status" aria-live="polite"></p>
     </form>
-</div>
-    </section>
+  </div>
+</section>
 <div class="success-overlay" id="homeSuccessOverlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
   <canvas id="homeConfettiCanvas"></canvas>
   <div class="success-card">
@@ -465,7 +455,26 @@
   </div>
   <div style="grid-column:1/-1;border-top:1px solid #52647d;padding-top:10px;text-align:center;color:#aab8ca;font-size:11px;">© 2026 HAARVI PAINTING WORKS. All rights reserved.</div>
 </footer>
-<style>@media(max-width:760px){.contact-footer{grid-template-columns:1fr!important;gap:18px!important;padding:24px 7%!important}.contact-footer>div:last-child{grid-column:1!important}}</style>
+<style>@media(max-width:760px){.contact-footer{grid-template-columns:1fr!important;gap:18px!important;padding:24px 7%!important}.contact-footer>div:last-child{grid-column:1!important}}
+/* Homepage Request a Free Quote form – matching Services page */
+.inquiry-section{padding:70px 12%;background:#f6f7f9}
+.inquiry-wrap{max-width:850px;margin:28px auto 0;background:#fff;padding:clamp(22px,4vw,42px);border:1px solid #e3e8ef;box-shadow:0 12px 35px rgba(20,47,85,.07)}
+.inquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.inquiry-field{display:flex;flex-direction:column;gap:8px}
+.inquiry-field.full{grid-column:1/-1}
+.inquiry-field label{font-size:14px;font-weight:600;color:#142f55}
+.inquiry-field input,.inquiry-field select,.inquiry-field textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #d5dce6;border-radius:5px;background:#fff;color:#24364d;font:inherit}
+.inquiry-field textarea{min-height:125px;resize:vertical}
+.inquiry-field input:focus,.inquiry-field select:focus,.inquiry-field textarea:focus{outline:2px solid #9bb2d0;border-color:#142f55}
+.inquiry-submit{margin-top:22px;border:0;cursor:pointer;padding:14px 24px;background:#142f55;color:#fff;border-radius:5px;font-weight:700;font-size:15px}
+.inquiry-submit:hover{background:#254d7c}
+.inquiry-submit:disabled{opacity:.65;cursor:wait}
+.inquiry-note{font-size:13px;color:#68778b;margin-top:12px}
+.inquiry-status{margin-top:14px;font-size:14px;color:#a32626}
+.inquiry-honeypot{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:600px){.inquiry-section{padding:50px 8%}.inquiry-grid{grid-template-columns:1fr}.inquiry-field.full{grid-column:auto}}
+
+</style>
 
   <a class="whatsapp-float" href="https://wa.me/918511225478" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 32 32" width="30" height="30" fill="white">
