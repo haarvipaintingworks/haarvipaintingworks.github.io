@@ -1,5 +1,5 @@
 // Shared English / Gujarati full-page language switch for every website page.
-let currentLanguage = 'en';
+let currentLanguage = document.cookie.includes('googtrans=/en/gu') ? 'gu' : 'en';
 let translateReady = false;
 let pendingLanguage = null;
 const languageButton = document.querySelector('.language-toggle');
@@ -30,15 +30,19 @@ function googleTranslateInit() {
     autoDisplay: false
   }, 'google_translate_element');
   translateReady = true;
-  const combo = document.querySelector('.goog-te-combo');
-  if (combo) {
-    combo.addEventListener('change', () => setLanguageButton(combo.value || 'en'));
-    if (pendingLanguage) {
-      const lang = pendingLanguage;
-      pendingLanguage = null;
-      setTimeout(() => setGoogleTranslateLanguage(lang), 300);
+  const lang = pendingLanguage;
+  pendingLanguage = null;
+  setTimeout(() => {
+    const combo = document.querySelector('.goog-te-combo');
+    if (combo) {
+      combo.addEventListener('change', () => setLanguageButton(combo.value || 'en'));
+      if (lang) setGoogleTranslateLanguage(lang);
+      else setLanguageButton(currentLanguage);
+    } else if (lang) {
+      pendingLanguage = lang;
+      setTimeout(() => setGoogleTranslateLanguage(lang), 700);
     }
-  }
+  }, 700);
 }
 
 function loadGoogleTranslate() {
@@ -99,15 +103,3 @@ if (enquiryForm) enquiryForm.addEventListener('submit', event => {
   window.open('https://wa.me/918511225478?text=' + encodeURIComponent(message), '_blank', 'noopener');
 });
 
-// The secondary enquiry forms used on service pages also open WhatsApp.
-const sharedForm = document.getElementById('sharedEnquiryForm');
-if (sharedForm) sharedForm.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!sharedForm.reportValidity()) return;
-  const data = new FormData(sharedForm);
-  const isGujarati = currentLanguage === 'gu';
-  const message = isGujarati
-    ? 'નમસ્તે HAARVI PAINTING WORKS,\\n\\nનામ: ' + data.get('name') + '\\nફોન નંબર: ' + data.get('phone') + '\\nસેવા: ' + data.get('service') + '\\nપ્રોજેક્ટની વિગત: ' + (data.get('message') || 'આપેલ નથી') + '\\nસ્થળ: અમદાવાદ, ગુજરાત'
-    : 'Hello HAARVI PAINTING WORKS,\\n\\nName: ' + data.get('name') + '\\nPhone: ' + data.get('phone') + '\\nService: ' + data.get('service') + '\\nProject details: ' + (data.get('message') || 'Not provided') + '\\nLocation: Ahmedabad, Gujarat';
-  window.open('https://wa.me/918511225478?text=' + encodeURIComponent(message), '_blank', 'noopener');
-});
