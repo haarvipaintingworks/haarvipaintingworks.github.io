@@ -2,31 +2,13 @@
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://haarvipaintingworks.github.io/paintingworks/</loc>
-  </url>
-  <url>
-    <loc>https://haarvipaintingworks.github.io/paintingworks/services.html</loc>
-  </url>
-  <url>
-    <loc>https://haarvipaintingworks.github.io/paintingworks/shade-cards.html</loc>
-  </url>
-  <url>
-    <loc>https://haarvipaintingworks.github.io/paintingworks/interior-painting.html</loc>
-  </url>
-  <url>
-    <loc>https://haarvipaintingworks.github.io/paintingworks/exterior-painting.html</loc>
-  </url>
-  <url>
-    <loc>https://haarvipaintingworks.github.io/paintingworks/texture-painting.html</loc>
-  </url>
-  <url>
-    <loc>https://haarvipaintingworks.github.io/paintingworks/waterproofing.html</loc>
-  </url>
-  <url>
-    <loc>https://haarvipaintingworks.github.io/paintingworks/wall-putty.html</loc>
-  </url>
-  <url>
-    <loc>https://haarvipaintingworks.github.io/paintingworks/commercial-painting.html</loc>
-  </url>
+  <url><loc>https://haarvipaintingworks.github.io/</loc></url>
+  <url><loc>https://haarvipaintingworks.github.io/services.html</loc></url>
+  <url><loc>https://haarvipaintingworks.github.io/shade-cards.html</loc></url>
+  <url><loc>https://haarvipaintingworks.github.io/interior-painting.html</loc></url>
+  <url><loc>https://haarvipaintingworks.github.io/exterior-painting.html</loc></url>
+  <url><loc>https://haarvipaintingworks.github.io/texture-painting.html</loc></url>
+  <url><loc>https://haarvipaintingworks.github.io/waterproofing.html</loc></url>
+  <url><loc>https://haarvipaintingworks.github.io/wall-putty.html</loc></url>
+  <url><loc>https://haarvipaintingworks.github.io/commercial-painting.html</loc></url>
 </urlset>
