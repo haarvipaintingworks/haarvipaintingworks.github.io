@@ -155,8 +155,26 @@
           <div class="brand-mark">N</div>
           <h3>Nerolac Paints</h3>
           <p>View the Nerolac Paints Shade Card 2026 with curated colour families for modern homes.</p>
-          <a class="action" href="./nerolac-shades.html">View Nerolac Shades →</a>
+          <button class="action" onclick="showCollections('nerolac')">View Collections →</button>
         </article>
+      </div>
+    </section>
+
+    <section class="collections" id="nerolac">
+      <div class="collection-panel">
+        <div class="panel-top">
+          <h2>Nerolac Paints Collections</h2>
+          <button class="back" onclick="hideCollections()">← All Brands</button>
+        </div>
+        <div class="collection-grid">
+          <article class="collection">
+            <span class="tag">2026 Shade Card</span>
+            <h3>Nerolac Paints Shade Card 2026</h3>
+            <p>Browse the Nerolac 2026 colour shade collection for your home painting project.</p>
+            <a class="action" href="assets/shade-cards/Nerolac-Paints-Shade-Card-2026.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+          </article>
+        </div>
+        <p class="note">Note: Screen colours are indicative only. Actual shades may vary due to screen settings, lighting and surface finish. Please confirm the final shade using the original physical shade card.</p>
       </div>
     </section>
 
@@ -294,6 +312,7 @@
     }
     function hideCollections(){
       document.getElementById('asian').classList.remove('active');
+      document.getElementById('nerolac').classList.remove('active');
       document.getElementById('brands').style.display='block';
       document.getElementById('brands').scrollIntoView({behavior:'smooth',block:'start'});
     }
