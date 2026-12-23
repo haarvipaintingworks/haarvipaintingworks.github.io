@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://haarvipaintingworks.github.io/calculator.html">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estimate wall area, paint quantity and painting cost with the HAARVI PAINTING WORKS all-in-one painting calculator.">
+  <meta name="theme-color" content="#142f55">
+  <title>Painting Calculator | HAARVI PAINTING WORKS</title>
+  <link rel="icon" type="image/webp" href="./haarvi-mark.webp">
+  <link rel="stylesheet" href="./style.css?v=3">
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:'DM Sans','Noto Sans Gujarati',Arial,sans-serif;color:#182638;background:#f6f7f9}
+    .site-header{min-height:78px;padding:12px 7%;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e5eaf0}
+    .brand{display:flex;align-items:center;gap:12px;color:#142f55;font-weight:700;letter-spacing:1.5px;font-size:14px}.brand img{width:46px;height:46px;object-fit:contain}.brand small{display:block;font-size:9px;letter-spacing:2.5px}
+    .nav-links{display:flex;align-items:center;gap:22px;font-size:12px;font-weight:600}.nav-links a{color:#142f55;text-decoration:none}.nav-cta{background:#142f55;color:#fff!important;padding:12px 18px}.language-toggle,.menu-toggle{border:1px solid #d4dce6;background:#fff;color:#142f55;padding:9px 12px;cursor:pointer}.menu-toggle{display:none}
+    .calc-hero{background:#142f55;color:#fff;padding:55px 8%;text-align:center}.calc-hero h1{font-size:clamp(30px,4vw,46px);margin:0 0 12px}.calc-hero p{max-width:720px;margin:auto;color:#d9e3f0;line-height:1.7}
+    .calc-layout{max-width:1120px;margin:38px auto 70px;padding:0 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    .calc-card{background:#fff;border:1px solid #e1e7ee;padding:clamp(20px,3vw,32px);box-shadow:0 10px 30px rgba(20,47,85,.05)}.calc-card h2{color:#142f55;font-size:23px;margin:0 0 8px}.intro{font-size:13px;color:#68778b;line-height:1.6;margin:0 0 22px}
+    .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#263d59}.field input,.field select{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:5px;font:14px Arial,sans-serif;color:#26364a;background:#fff}.hint{font-size:11px;color:#788698}
+    .calc-btn{margin-top:22px;width:100%;border:0;border-radius:5px;padding:14px;background:#142f55;color:#fff;font-weight:700;font-size:15px;cursor:pointer}.calc-btn:hover{background:#254d7c}
+    .results{background:#f3f6fa;border:1px solid #dfe6ef;padding:18px;margin-top:18px}.results h3{color:#142f55;margin:0 0 14px}.result-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #dce3ec;font-size:13px}.result-row strong{color:#142f55;text-align:right}.result-total{font-size:17px;font-weight:700}.result-total strong{font-size:22px}
+    .quote-btn{display:block;text-align:center;text-decoration:none;margin-top:15px;background:#1eaa65;color:#fff;padding:13px;border-radius:5px;font-weight:700}.disclaimer{font-size:11px;line-height:1.6;color:#6e7b8b;margin:15px 0 0}
+    .footer{background:#0d2342;color:#dce6f2;text-align:center;padding:24px;font-size:12px}
+    @media(max-width:800px){.site-header{padding:12px 5%}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:22px 7%;z-index:10;box-shadow:0 10px 20px #0001;flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-cta{text-align:center}.calc-layout{grid-template-columns:1fr}.calc-hero{padding:42px 7%}}
+    @media(max-width:480px){.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand{font-size:12px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./index.html"><img src="./haarvi-mark%20(1).webp" alt="HAARVI logo"><span>HAARVI<small>PAINTING WORKS</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+  <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+    <a href="./index.html" data-en="Home" data-gu="હોમ">Home</a>
+    <a href="./services.html" data-en="Services" data-gu="સેવાઓ">Services</a>
+    <a href="./shade-cards.html" data-en="Colour Shades" data-gu="કલર શેડ્સ">Colour Shades</a>
+    <a href="./calculator.html" data-en="Calculator" data-gu="કેલ્ક્યુલેટર">Calculator</a>
+    <a class="nav-cta" href="./index.html#contact" data-en="Get a Quote" data-gu="કિંમત જાણો">Get a Quote</a>
+    <button class="language-toggle" id="languageToggle" type="button">ગુજરાતી</button>
+  </nav>
+</header>
+<section class="calc-hero">
+  <h1 data-en="All-in-One Painting Calculator" data-gu="ઓલ-ઇન-વન પેઇન્ટિંગ કેલ્ક્યુલેટર">All-in-One Painting Calculator</h1>
+  <p data-en="Calculate wall area, approximate paint quantity and an estimated painting budget. Enter your room measurements and rates to get a quick estimate." data-gu="દીવાલનું ક્ષેત્રફળ, અંદાજિત પેઇન્ટની માત્રા અને પેઇન્ટિંગનો અંદાજિત ખર્ચ જાણો. રૂમના માપ અને દર દાખલ કરો.">Calculate wall area, approximate paint quantity and an estimated painting budget. Enter your room measurements and rates to get a quick estimate.</p>
+</section>
+<main class="calc-layout">
+  <section class="calc-card">
+    <h2 data-en="Enter Your Measurements" data-gu="તમારા માપ દાખલ કરો">Enter Your Measurements</h2>
+    <p class="intro" data-en="Use feet for room dimensions. If you are measuring a single wall, set the number of walls to 1." data-gu="રૂમના માપ ફૂટમાં દાખલ કરો. એક જ દીવાલ માટે માપતા હો તો દીવાલોની સંખ્યા 1 રાખો.">Use feet for room dimensions. If you are measuring a single wall, set the number of walls to 1.</p>
+    <div class="field-grid">
+      <div class="field"><label for="length" data-en="Room / Wall Length (ft)" data-gu="લંબાઈ (ફૂટ)">Room / Wall Length (ft)</label><input id="length" type="number" min="0" step="0.1" value="12"></div>
+      <div class="field"><label for="height" data-en="Wall Height (ft)" data-gu="ઊંચાઈ (ફૂટ)">Wall Height (ft)</label><input id="height" type="number" min="0" step="0.1" value="10"></div>
+      <div class="field"><label for="walls" data-en="Number of Walls" data-gu="દીવાલોની સંખ્યા">Number of Walls</label><input id="walls" type="number" min="1" step="1" value="4"></div>
+      <div class="field"><label for="openings" data-en="Doors / Windows Area (sq ft)" data-gu="દરવાજા / બારીઓનું ક્ષેત્રફળ (ચો.ફૂટ)">Doors / Windows Area (sq ft)</label><input id="openings" type="number" min="0" step="0.1" value="40"></div>
+      <div class="field"><label for="coats" data-en="Number of Paint Coats" data-gu="પેઇન્ટના કોટ">Number of Paint Coats</label><select id="coats"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div>
+      <div class="field"><label for="coverage" data-en="Paint Coverage (sq ft / litre / coat)" data-gu="પેઇન્ટ કવરેજ (ચો.ફૂટ / લિટર / કોટ)">Paint Coverage (sq ft / litre / coat)</label><input id="coverage" type="number" min="1" step="1" value="100"><span class="hint" data-en="Check the paint bucket for actual coverage." data-gu="વાસ્તવિક કવરેજ માટે પેઇન્ટના ડબ્બા પર તપાસો.">Check the paint bucket for actual coverage.</span></div>
+      <div class="field"><label for="paintRate" data-en="Paint Price (₹ / litre)" data-gu="પેઇન્ટનો ભાવ (₹ / લિટર)">Paint Price (₹ / litre)</label><input id="paintRate" type="number" min="0" step="1" value="250"></div>
+      <div class="field"><label for="labourRate" data-en="Labour Rate (₹ / sq ft)" data-gu="મજૂરીનો દર (₹ / ચો.ફૂટ)">Labour Rate (₹ / sq ft)</label><input id="labourRate" type="number" min="0" step="0.5" value="12"></div>
+    </div>
+    <button class="calc-btn" id="calculate" type="button" data-en="Calculate Estimate" data-gu="અંદાજ ગણો">Calculate Estimate</button>
+  </section>
+  <section class="calc-card" aria-live="polite">
+    <h2 data-en="Your Estimated Results" data-gu="તમારા અંદાજિત પરિણામો">Your Estimated Results</h2>
+    <p class="intro" data-en="Your estimate will appear here after calculation." data-gu="ગણતરી કર્યા પછી તમારો અંદાજ અહીં દેખાશે.">Your estimate will appear here after calculation.</p>
+    <div class="results">
+      <h3 data-en="Cost & Quantity Summary" data-gu="ખર્ચ અને જથ્થાનો સારાંશ">Cost & Quantity Summary</h3>
+      <div class="result-row"><span data-en="Gross wall area" data-gu="કુલ દીવાલનું ક્ષેત્રફળ">Gross wall area</span><strong id="grossArea">—</strong></div>
+      <div class="result-row"><span data-en="Net paintable area" data-gu="પેઇન્ટ કરી શકાય તેવું ક્ષેત્રફળ">Net paintable area</span><strong id="netArea">—</strong></div>
+      <div class="result-row"><span data-en="Estimated paint required (incl. 10% extra)" data-gu="અંદાજિત પેઇન્ટ (10% વધારા સાથે)">Estimated paint required (incl. 10% extra)</span><strong id="paintQty">—</strong></div>
+      <div class="result-row"><span data-en="Estimated paint cost" data-gu="પેઇન્ટનો અંદાજિત ખર્ચ">Estimated paint cost</span><strong id="paintCost">—</strong></div>
+      <div class="result-row"><span data-en="Estimated labour cost" data-gu="મજૂરીનો અંદાજિત ખર્ચ">Estimated labour cost</span><strong id="labourCost">—</strong></div>
+      <div class="result-row result-total"><span data-en="Estimated total" data-gu="કુલ અંદાજિત ખર્ચ">Estimated total</span><strong id="totalCost">—</strong></div>
+    </div>
+    <a class="quote-btn" id="whatsappQuote" href="https://wa.me/918511225478" target="_blank" rel="noopener" data-en="Send Estimate on WhatsApp" data-gu="વોટ્સએપ પર અંદાજ મોકલો">Send Estimate on WhatsApp</a>
+    <p class="disclaimer" data-en="This is a preliminary estimate only. Actual paint usage and cost may vary based on surface condition, paint brand, product coverage, primer, putty, finish, site measurements and labour requirements. A site visit is recommended for a final quotation." data-gu="આ માત્ર પ્રાથમિક અંદાજ છે. દીવાલની સ્થિતિ, પેઇન્ટની બ્રાન્ડ, કવરેજ, પ્રાઇમર, પુટ્ટી, ફિનિશ અને મજૂરી પ્રમાણે વાસ્તવિક ખર્ચ બદલાઈ શકે છે. અંતિમ ક્વોટેશન માટે સાઇટ વિઝિટ જરૂરી છે.">This is a preliminary estimate only. Actual paint usage and cost may vary based on surface condition, paint brand, product coverage, primer, putty, finish, site measurements and labour requirements. A site visit is recommended for a final quotation.</p>
+  </section>
+</main>
+<footer class="footer">© 2026 HAARVI PAINTING WORKS · Ahmedabad · <a href="tel:+918511225478" style="color:#fff">8511225478</a></footer>
+<script>
+(function(){
+ const ids=['length','height','walls','openings','coats','coverage','paintRate','labourRate'];
+ const el=id=>document.getElementById(id);
+ const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+ let lastMessage='';
+ function calculate(){
+  const v={};ids.forEach(id=>v[id]=Number(el(id).value));
+  if(ids.some(id=>!Number.isFinite(v[id])||v[id]<0)||v.length<=0||v.height<=0||v.walls<1||v.coverage<=0){alert('Please enter valid measurements and rates.');return;}
+  const gross=v.length*v.height*v.walls;
+  const net=Math.max(0,gross-v.openings);
+  const litres=net*v.coats/v.coverage*1.10;
+  const paintCost=litres*v.paintRate, labourCost=net*v.labourRate,total=paintCost+labourCost;
+  el('grossArea').textContent=gross.toFixed(1)+' sq ft';
+  el('netArea').textContent=net.toFixed(1)+' sq ft';
+  el('paintQty').textContent=litres.toFixed(1)+' litres';
+  el('paintCost').textContent=money(paintCost);
+  el('labourCost').textContent=money(labourCost);
+  el('totalCost').textContent=money(total);
+  lastMessage='Hello HAARVI PAINTING WORKS, I used your website calculator. Please provide a quotation.\nGross wall area: '+gross.toFixed(1)+' sq ft\nNet paintable area: '+net.toFixed(1)+' sq ft\nPaint required: '+litres.toFixed(1)+' litres\nEstimated paint cost: '+money(paintCost)+'\nEstimated labour cost: '+money(labourCost)+'\nEstimated total: '+money(total);
+  el('whatsappQuote').href='https://wa.me/918511225478?text='+encodeURIComponent(lastMessage);
+ }
+ el('calculate').addEventListener('click',calculate);calculate();
+ el('menuToggle').addEventListener('click',()=>el('mainNav').classList.toggle('open'));
+ const toggle=el('languageToggle');let gu=false;
+ toggle.addEventListener('click',()=>{
+  gu=!gu;document.documentElement.lang=gu?'gu':'en';
+  document.querySelectorAll('[data-en][data-gu]').forEach(node=>node.textContent=gu?node.getAttribute('data-gu'):node.getAttribute('data-en'));
+  toggle.textContent=gu?'English':'ગુજરાતી';
+ });
+})();
+</script>
+</body>
+</html>
