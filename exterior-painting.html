@@ -50,11 +50,37 @@
 .shared-enquiry-section .form-note{color:#687384;font-size:11px;text-align:center}
 @media(max-width:700px){.shared-enquiry-section{grid-template-columns:1fr;gap:26px;padding:52px 20px}.shared-enquiry-section .enquiry-form{padding:22px}}
 </style>
+<style id="services-dropdown-styles">
+.nav-dropdown{position:relative;display:inline-flex;align-items:center}
+.nav-dropdown-toggle{display:inline-flex;align-items:center;gap:7px;padding:8px 0;border:0;background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer}
+.nav-dropdown-toggle span{font-size:12px;transition:transform .2s}
+.nav-dropdown.dropdown-open .nav-dropdown-toggle span{transform:rotate(180deg)}
+.nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 10px);left:0;min-width:235px;padding:8px;background:#fff;border:1px solid #e4e9ef;border-radius:7px;box-shadow:0 12px 28px rgba(16,42,67,.16);z-index:10000}
+.nav-dropdown.dropdown-open .nav-dropdown-menu{display:grid}
+.nav-dropdown-menu a{display:block!important;width:100%;padding:11px 13px!important;color:#142f55!important;font-size:14px!important;white-space:normal!important;border-radius:4px}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#eef4f8;color:#176b9a!important}
+@media(max-width:800px){
+ .nav-dropdown{display:block;width:100%}
+ .nav-dropdown-toggle{width:100%;justify-content:space-between;padding:13px 0;text-align:left}
+ .nav-dropdown-menu{position:static;min-width:0;width:100%;margin:0 0 8px;padding:5px 8px;border:0;border-left:2px solid #d8e4ed;border-radius:0;box-shadow:none;background:#f7f9fb}
+ .nav-dropdown-menu a{padding:10px 12px!important}
+}
+</style>
 </head><body>
 <header class="site-header">
 <a class="brand" href="./index.html"><img src="./haarvi-mark%20(1).webp" alt="HAARVI Logo"><span>HAARVI<small>PAINTING WORKS</small></span></a>
 <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" onclick="document.querySelector('.nav-links').classList.toggle('open');this.setAttribute('aria-expanded',document.querySelector('.nav-links').classList.contains('open'))">☰</button>
-<nav class="nav-links"><a href="./index.html" data-en="Home" data-gu="હોમ">Home</a><a href="./index.html#about" data-en="About" data-gu="અમારા વિશે">About</a><a href="./services.html" data-en="Services" data-gu="સેવાઓ">Services</a><a href="./index.html#projects" data-en="Projects" data-gu="પ્રોજેક્ટ્સ">Projects</a><a href="./index.html#contact" class="nav-cta" data-en="Get a Quote" data-gu="કિંમત જાણો">Get a Quote</a>      <button class="language-toggle" type="button" aria-label="Switch language" style="padding:8px 12px;cursor:pointer;">ગુજરાતી</button>
+<nav class="nav-links"><a href="./index.html" data-en="Home" data-gu="હોમ">Home</a><a href="./index.html#about" data-en="About" data-gu="અમારા વિશે">About</a><div class="nav-dropdown">
+  <button class="nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" onclick="const d=this.parentElement;const open=d.classList.toggle('dropdown-open');this.setAttribute('aria-expanded',String(open))">Services <span aria-hidden="true">▾</span></button>
+  <div class="nav-dropdown-menu" role="menu">
+    <a role="menuitem" href="./interior-painting.html">Interior Painting</a>
+    <a role="menuitem" href="./exterior-painting.html">Exterior Painting</a>
+    <a role="menuitem" href="./texture-painting.html">Texture Painting</a>
+    <a role="menuitem" href="./waterproofing.html">Waterproofing</a>
+    <a role="menuitem" href="./wall-putty.html">Wall Putty &amp; Finishing</a>
+    <a role="menuitem" href="./commercial-painting.html">Commercial Painting</a>
+  </div>
+</div><a href="./index.html#projects" data-en="Projects" data-gu="પ્રોજેક્ટ્સ">Projects</a><a href="./index.html#contact" class="nav-cta" data-en="Get a Quote" data-gu="કિંમત જાણો">Get a Quote</a>      <button class="language-toggle" type="button" aria-label="Switch language" style="padding:8px 12px;cursor:pointer;">ગુજરાતી</button>
     </nav>
 </header><main>
 <section class="detail-hero"><p class="kicker">HAARVI PAINTING WORKS · AHMEDABAD</p><h1>Exterior Painting <em data-en="Services" data-gu="સેવાઓ">Services</em></h1><div class="lead">Your building&#x27;s exterior is the first thing people notice. Our exterior painting service protects your walls from sun, rain, dust, and pollution while giving your property a fresh, attractive look. With weatherproof paints and skilled painters, we deliver a finish that stays vibrant for years.</div><a class="back-services" href="./services.html">← Back to All Services</a></section>
