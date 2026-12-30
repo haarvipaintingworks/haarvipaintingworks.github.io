@@ -92,7 +92,7 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 
 
-// HAARVI 20% OFF announcement bar and offer popup.
+// HAARVI UP TO 20% OFF announcement bar and offer popup.
 (function initHaarviOffer() {
   if (document.getElementById('haarvi-offer-bar')) return;
 
@@ -121,7 +121,7 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
 
   const bar = document.createElement('div');
   bar.id = 'haarvi-offer-bar';
-  bar.innerHTML = '<span>Special Painting Offer: <strong>20% OFF</strong></span><a href="#contact" aria-label="Claim 20 percent off offer">CLAIM OFFER ↗</a>';
+  bar.innerHTML = '<span>Special Painting Offer: <strong>UP TO 20% OFF</strong></span><a href="#contact" aria-label="Claim 20 percent off offer">CLAIM OFFER ↗</a>';
   document.body.insertBefore(bar, document.body.firstChild);
   bar.querySelector('a').addEventListener('click', event => {
     event.preventDefault();
@@ -138,12 +138,12 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
     <div class="hq-card">
       <button class="hq-close" type="button" aria-label="Close popup">×</button>
       <p class="hq-kicker">HAARVI PAINTING WORKS</p>
-      <div class="hq-discount">GET 20% OFF</div>
+      <div class="hq-discount">GET UP TO 20% OFF</div>
       <h2 id="haarvi-popup-title">A Fresh Look for Less!</h2>
       <p class="hq-copy">Get in touch about your home or commercial painting project and ask us how to claim this special offer.</p>
       <div class="hq-actions">
         <a class="hq-btn hq-primary" href="#contact">Claim Your Offer</a>
-        <a class="hq-btn hq-whatsapp" href="https://wa.me/918511225478?text=Hello%20HAARVI%20PAINTING%20WORKS%2C%20I%20am%20interested%20in%20the%2020%25%20OFF%20painting%20offer." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+        <a class="hq-btn hq-whatsapp" href="https://wa.me/918511225478?text=Hello%20HAARVI%20PAINTING%20WORKS%2C%20I%20am%20interested%20in%20the%20UP%20TO%2020%25%20OFF%20painting%20offer." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
       </div>
       <p class="hq-brand">PASSION · PRECISION · PERFORMANCE</p>
     </div>`;
